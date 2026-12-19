@@ -102,6 +102,19 @@ The selected members of the "1 TeraBit Club" are (as of 08/28/2026):
   <img alt="OneTeraBitClub Monthly Growth" src="growth-light.svg">
 </picture>
 
+<!-- GROWTH_TABLE_START -->
+
+| Year | Added | Removed | Net Change | Year-End Total |
+| :--- | :---: | :---: | :---: | :---: |
+| 2022 | 39 | -1 | +38 | 38 |
+| 2023 | 6 | 0 | +6 | 44 |
+| 2024 | 18 | 0 | +18 | 62 |
+| 2025 | 14 | -1 | +13 | 75 |
+| 2026 | 12 | 0 | +12 | 87 |
+| **Total** | **89** | **-2** | **+87** | **87** |
+
+<!-- GROWTH_TABLE_END -->
+
 Please create a Pull Request if you find a missing member of the "1 TeraBit Club"!
 
 The picture is taken from NAPAfrica. Thanks for creating it! :-)

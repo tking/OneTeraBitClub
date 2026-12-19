@@ -13,6 +13,10 @@ from xml.sax.saxutils import escape
 
 
 COUNT_RE = re.compile(r'(The "1 TeraBit Club" currently consists of )(\d+)( members\.)')
+TABLE_RE = re.compile(
+    r"<!-- GROWTH_TABLE_START -->.*?<!-- GROWTH_TABLE_END -->",
+    re.DOTALL,
+)
 
 
 def git_commits(repo: Path) -> list[tuple[str, str, str]]:
@@ -299,10 +303,58 @@ def render_svg(records: list[dict], theme_name: str) -> str:
     return "\n".join(parts) + "\n"
 
 
-def update_readme_count(readme_path: Path, count: int) -> bool:
-    """Ensure README.md member count matches actual bulleted members."""
+def render_yearly_table(records: list[dict]) -> str:
+    """Render a Markdown table summarizing member growth per year."""
+    by_year: dict[int, dict[str, int]] = {}
+    for r in records:
+        yr = r["year"]
+        if yr not in by_year:
+            by_year[yr] = {"added": 0, "rem": 0, "end": 0}
+        by_year[yr]["added"] += r["added"]
+        by_year[yr]["rem"] += r["rem"]
+        by_year[yr]["end"] = r["cum"]
+
+    lines = [
+        "<!-- GROWTH_TABLE_START -->",
+        "",
+        "| Year | Added | Removed | Net Change | Year-End Total |",
+        "| :--- | :---: | :---: | :---: | :---: |",
+    ]
+    total_added = 0
+    total_rem = 0
+    for yr in sorted(by_year):
+        s = by_year[yr]
+        net = s["added"] - s["rem"]
+        total_added += s["added"]
+        total_rem += s["rem"]
+        rem_str = f"-{s['rem']}" if s["rem"] else "0"
+        net_str = f"+{net}" if net > 0 else str(net)
+        lines.append(
+            f"| {yr} | {s['added']} | {rem_str} | {net_str} | {s['end']} |"
+        )
+
+    total_net = total_added - total_rem
+    total_rem_str = f"-{total_rem}" if total_rem else "0"
+    total_net_str = f"+{total_net}" if total_net > 0 else str(total_net)
+    final_total = records[-1]["cum"]
+    lines.append(
+        f"| **Total** | **{total_added}** | **{total_rem_str}** | **{total_net_str}** | **{final_total}** |"
+    )
+    lines.extend(["", "<!-- GROWTH_TABLE_END -->"])
+    return "\n".join(lines)
+
+
+def update_readme(readme_path: Path, count: int, table_block: str, update_count: bool, update_table: bool) -> bool:
+    """Update member count and/or yearly growth table in README.md."""
     text = readme_path.read_text(encoding="utf-8")
-    new_text = COUNT_RE.sub(rf"\g<1>{count}\g<3>", text, count=1)
+    new_text = text
+    if update_count:
+        new_text = COUNT_RE.sub(rf"\g<1>{count}\g<3>", new_text, count=1)
+    if update_table:
+        if TABLE_RE.search(new_text):
+            new_text = TABLE_RE.sub(lambda _m: table_block, new_text, count=1)
+        else:
+            raise RuntimeError("GROWTH_TABLE markers not found in README.md")
     if new_text != text:
         readme_path.write_text(new_text, encoding="utf-8")
         return True
@@ -313,6 +365,7 @@ def main() -> None:
     parser = argparse.ArgumentParser()
     parser.add_argument("--repo", type=Path, default=Path("."))
     parser.add_argument("--update-count", action="store_true")
+    parser.add_argument("--update-table", action="store_true")
     args = parser.parse_args()
 
     repo = args.repo.resolve()
@@ -322,8 +375,15 @@ def main() -> None:
         svg_path = repo / f"growth-{theme}.svg"
         svg_path.write_text(render_svg(records, theme), encoding="utf-8")
 
-    if args.update_count:
-        update_readme_count(repo / "README.md", current_count)
+    if args.update_count or args.update_table:
+        table_block = render_yearly_table(records)
+        update_readme(
+            repo / "README.md",
+            current_count,
+            table_block,
+            update_count=args.update_count,
+            update_table=args.update_table,
+        )
 
     print(
         f"Generated growth-light.svg and growth-dark.svg "
