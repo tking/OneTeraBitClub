@@ -1,0 +1,44 @@
+name: Update Growth Chart
+
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - README.md
+      - .github/scripts/update_growth_chart.py
+      - .github/workflows/update-growth-chart.yml
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  update-chart:
+    if: github.actor != 'github-actions[bot]'
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository with full history
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Regenerate growth charts
+        run: python3 .github/scripts/update_growth_chart.py --update-count
+
+      - name: Commit updated charts if changed
+        run: |
+          if [ -n "$(git status --porcelain growth-light.svg growth-dark.svg README.md)" ]; then
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add growth-light.svg growth-dark.svg README.md
+            git commit -m "chore: update growth chart"
+            git push
+          else
+            echo "No changes to commit."
+          fi
