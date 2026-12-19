@@ -12,7 +12,6 @@ from pathlib import Path
 from xml.sax.saxutils import escape
 
 
-PR_MERGE_RE = re.compile(r"Merge pull request #(\d+)")
 COUNT_RE = re.compile(r'(The "1 TeraBit Club" currently consists of )(\d+)( members\.)')
 
 
@@ -98,12 +97,12 @@ def diff_commit_members(
 def compute_monthly_series(repo: Path) -> tuple[list[dict], int]:
     """Compute monthly growth records from git history and return (records, current_count)."""
     commits = git_commits(repo)
-    monthly: dict[str, dict[str, int]] = defaultdict(lambda: {"pr": 0, "direct": 0, "rem": 0})
+    monthly: dict[str, dict[str, int]] = defaultdict(lambda: {"added": 0, "rem": 0})
     prev_entries: list[tuple[str, str]] = []
     first_ym: str | None = None
     last_ym: str | None = None
 
-    for sha, iso_date, subject in commits:
+    for sha, iso_date, _subject in commits:
         ym = iso_date[:7]
         if first_ym is None:
             first_ym = ym
@@ -121,11 +120,7 @@ def compute_monthly_series(repo: Path) -> tuple[list[dict], int]:
         curr_entries = parse_members(readme)
         added_n, removed_n = diff_commit_members(prev_entries, curr_entries)
         if added_n or removed_n:
-            is_pr = bool(PR_MERGE_RE.search(subject))
-            if is_pr:
-                monthly[ym]["pr"] += added_n
-            else:
-                monthly[ym]["direct"] += added_n
+            monthly[ym]["added"] += added_n
             monthly[ym]["rem"] += removed_n
 
         prev_entries = curr_entries
@@ -145,15 +140,13 @@ def compute_monthly_series(repo: Path) -> tuple[list[dict], int]:
     while (y, m) <= (ey, em):
         ym = f"{y:04d}-{m:02d}"
         ev = monthly[ym]
-        added = ev["pr"] + ev["direct"]
+        added = ev["added"]
         cum_total += added - ev["rem"]
         records.append(
             {
                 "ym": ym,
                 "year": y,
                 "month": m,
-                "pr": ev["pr"],
-                "direct": ev["direct"],
                 "added": added,
                 "rem": ev["rem"],
                 "cum": cum_total,
@@ -175,9 +168,7 @@ THEMES = {
         "muted": "#656d76",
         "grid": "#d8dee4",
         "line": "#0969da",
-        "pr": "#1a7f37",
-        "direct": "#8250df",
-        "pill_bg": "#f6f8fa",
+        "added": "#1a7f37",
     },
     "dark": {
         "bg": "#0d1117",
@@ -186,9 +177,7 @@ THEMES = {
         "muted": "#8b949e",
         "grid": "#30363d",
         "line": "#58a6ff",
-        "pr": "#3fb950",
-        "direct": "#a371f7",
-        "pill_bg": "#161b22",
+        "added": "#3fb950",
     },
 }
 
@@ -201,8 +190,7 @@ def render_svg(records: list[dict], theme_name: str) -> str:
     plot_h = H - pad_t - pad_b
 
     total_members = records[-1]["cum"]
-    total_pr = sum(r["pr"] for r in records)
-    total_direct = sum(r["direct"] for r in records)
+    total_added = sum(r["added"] for r in records)
     total_rem = sum(r["rem"] for r in records)
     max_cum = max(90, ((total_members + 14) // 15) * 15)
     max_bar = max(35, max(r["added"] for r in records) + 2)
@@ -218,7 +206,7 @@ def render_svg(records: list[dict], theme_name: str) -> str:
         f'<rect x="0.5" y="0.5" width="{W-1}" height="{H-1}" rx="8" fill="{t["bg"]}" stroke="{t["border"]}"/>',
         # Header title & summary
         f'<text x="20" y="28" font-size="15" font-weight="600" fill="{t["text"]}">OneTeraBitClub Monthly Growth</text>',
-        f'<text x="{W-20}" y="28" text-anchor="end" font-size="12" fill="{t["muted"]}">{total_members} members · {total_pr} via PR · {total_direct} direct · -{total_rem} removed</text>',
+        f'<text x="{W-20}" y="28" text-anchor="end" font-size="12" fill="{t["muted"]}">{total_members} members · +{total_added} added · -{total_rem} removed</text>',
     ]
 
     # Grid lines + Left Y axis (Cumulative) + Right Y axis (Monthly additions)
@@ -253,23 +241,18 @@ def render_svg(records: list[dict], theme_name: str) -> str:
                 f'<text x="{x + 3:.1f}" y="{pad_t + plot_h + 16}" text-anchor="start" font-size="12" fill="{t["muted"]}">{r["year"]}</text>'
             )
 
-    # Stacked monthly bars
+    # Monthly bars (Added)
     base_y = pad_t + plot_h
     bw = max(4.0, step_x - 3.0)
     for i, r in enumerate(records):
         bx = pad_l + i * step_x + (step_x - bw) / 2
-        h_pr = (r["pr"] / max_bar) * plot_h
-        h_dir = (r["direct"] / max_bar) * plot_h
-        if r["pr"] > 0:
+        if r["added"] > 0:
+            h_bar = (r["added"] / max_bar) * plot_h
             parts.append(
-                f'<rect x="{bx:.1f}" y="{base_y - h_pr:.1f}" width="{bw:.1f}" height="{h_pr:.1f}" rx="1.5" fill="{t["pr"]}" fill-opacity="0.9"/>'
-            )
-        if r["direct"] > 0:
-            parts.append(
-                f'<rect x="{bx:.1f}" y="{base_y - h_pr - h_dir:.1f}" width="{bw:.1f}" height="{h_dir:.1f}" rx="1.5" fill="{t["direct"]}" fill-opacity="0.88"/>'
+                f'<rect x="{bx:.1f}" y="{base_y - h_bar:.1f}" width="{bw:.1f}" height="{h_bar:.1f}" rx="1.5" fill="{t["added"]}" fill-opacity="0.9"/>'
             )
         if r["added"] >= 4:
-            top_y = base_y - h_pr - h_dir - 4
+            top_y = base_y - (r["added"] / max_bar) * plot_h - 4
             parts.append(
                 f'<text x="{bx + bw / 2:.1f}" y="{top_y:.1f}" text-anchor="middle" font-size="11" font-weight="600" fill="{t["text"]}">+{r["added"]}</text>'
             )
@@ -307,10 +290,8 @@ def render_svg(records: list[dict], theme_name: str) -> str:
         [
             f'<line x1="20" y1="{ly - 4}" x2="34" y2="{ly - 4}" stroke="{t["line"]}" stroke-width="2.5"/>',
             f'<text x="40" y="{ly}" font-size="12" fill="{t["muted"]}">Cumulative total (left axis)</text>',
-            f'<rect x="230" y="{ly - 9}" width="10" height="10" rx="2" fill="{t["pr"]}"/>',
-            f'<text x="245" y="{ly}" font-size="12" fill="{t["muted"]}">Added via PR (right axis)</text>',
-            f'<rect x="420" y="{ly - 9}" width="10" height="10" rx="2" fill="{t["direct"]}"/>',
-            f'<text x="435" y="{ly}" font-size="12" fill="{t["muted"]}">Added via direct commit (right axis)</text>',
+            f'<rect x="235" y="{ly - 9}" width="10" height="10" rx="2" fill="{t["added"]}"/>',
+            f'<text x="250" y="{ly}" font-size="12" fill="{t["muted"]}">Added (right axis)</text>',
         ]
     )
 
