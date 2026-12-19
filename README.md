@@ -4,7 +4,7 @@
 
 This is a list of IXPs that are members of the fancy "1 TeraBit Club". An IXP can only be a member of the "1 TeraBit Club" if a publicly available traffic graph shows a peak traffic of more than 1 Tbps!
 
-The "1 TeraBit Club" currently consists of 86 members.
+The "1 TeraBit Club" currently consists of 87 members.
 
 The selected members of the "1 TeraBit Club" are (as of 08/28/2026):
 * AMS-IX Amsterdam: https://www.ams-ix.net/ams/documentation/total-stats
@@ -94,6 +94,13 @@ The selected members of the "1 TeraBit Club" are (as of 08/28/2026):
 * UAE-IX: https://www.uae-ix.net/en/location/traffic-statistics
 * VIX: https://www.vix.at/vix_statistics.html
 * 1-IX.EU: https://1-ix.eu/
+
+## Growth
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="growth-dark.svg">
+  <img alt="OneTeraBitClub Monthly Growth" src="growth-light.svg">
+</picture>
 
 Please create a Pull Request if you find a missing member of the "1 TeraBit Club"!
 
