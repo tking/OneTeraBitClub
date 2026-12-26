@@ -126,15 +126,15 @@ The selected members of the "1 TeraBit Club" are:
 
 <!-- CONTINENT_TABLE_START -->
 
-| Continent | Members |
-| :--- | :---: |
-| Europe | 38 |
-| Asia | 19 |
-| North America | 18 |
-| South America | 8 |
-| Africa | 2 |
-| Oceania | 2 |
-| **Total** | **87** |
+| Continent | Members | Added in 2026 |
+| :--- | :---: | :---: |
+| Europe | 38 | 6 |
+| Asia | 19 | 3 |
+| North America | 18 | 1 |
+| South America | 8 | 2 |
+| Africa | 2 | 0 |
+| Oceania | 2 | 0 |
+| **Total** | **87** | **12** |
 
 <!-- CONTINENT_TABLE_END -->
 

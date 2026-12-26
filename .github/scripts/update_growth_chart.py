@@ -5,6 +5,7 @@ from __future__ import annotations
 
 import argparse
 import datetime as dt
+import difflib
 import json
 import re
 import subprocess
@@ -267,18 +268,18 @@ def normalize_url(url: str) -> str:
     return url.strip().rstrip("/").lower()
 
 
-def diff_commit_members(
+def diff_commit_member_details(
     prev: list[tuple[str, str]],
     curr: list[tuple[str, str]],
-) -> tuple[int, int]:
-    """Return (added_count, removed_count), pairing renames and URL updates."""
+) -> tuple[list[tuple[str, str]], list[tuple[str, str]]]:
+    """Return unpaired (added_entries, removed_entries) after pairing renames and URL updates."""
     prev_set = set(prev)
     curr_set = set(curr)
     added = [e for e in curr if e not in prev_set]
     removed = [e for e in prev if e not in curr_set]
 
     if not added or not removed:
-        return len(added), len(removed)
+        return added, removed
 
     # 1. Pair entries with identical case-insensitive names (URL/casing updates).
     rem_used = [False] * len(removed)
@@ -301,26 +302,44 @@ def diff_commit_members(
                 add_used[j] = True
                 break
 
-    # 3. Pair remaining 1-to-1 replacements within the same commit (e.g. renames/splits).
-    rem_left = [i for i, used in enumerate(rem_used) if not used]
-    add_left = [j for j, used in enumerate(add_used) if not used]
-    paired_remaining = min(len(rem_left), len(add_left))
+    # 3. Pair remaining 1-to-1 replacements within the same commit by highest similarity.
+    rem_left = [removed[i] for i, used in enumerate(rem_used) if not used]
+    add_left = [added[j] for j, used in enumerate(add_used) if not used]
+    while rem_left and add_left:
+        _, bi, bj = max(
+            (
+                (
+                    difflib.SequenceMatcher(
+                        None, f"{r[0]} {r[1]}".lower(), f"{a[0]} {a[1]}".lower()
+                    ).ratio(),
+                    i,
+                    j,
+                )
+                for i, r in enumerate(rem_left)
+                for j, a in enumerate(add_left)
+            ),
+            key=lambda item: item[0],
+        )
+        rem_left.pop(bi)
+        add_left.pop(bj)
 
-    net_added = len(add_left) - paired_remaining
-    net_removed = len(rem_left) - paired_remaining
-    return net_added, net_removed
+    return add_left, rem_left
 
 
-def compute_monthly_series(repo: Path) -> tuple[list[dict], int]:
-    """Compute monthly growth records from git history and return (records, current_count)."""
+def compute_monthly_series(
+    repo: Path,
+) -> tuple[list[dict], int, dict[int, list[tuple[str, str]]]]:
+    """Compute monthly growth records and per-year added member lists from git history."""
     commits = git_commits(repo)
     monthly: dict[str, dict[str, int]] = defaultdict(lambda: {"added": 0, "rem": 0})
+    added_by_year: dict[int, list[tuple[str, str]]] = defaultdict(list)
     prev_entries: list[tuple[str, str]] = []
     first_ym: str | None = None
     last_ym: str | None = None
 
     for sha, iso_date, _subject in commits:
         ym = iso_date[:7]
+        yr = int(iso_date[:4])
         if first_ym is None:
             first_ym = ym
         last_ym = ym
@@ -335,10 +354,11 @@ def compute_monthly_series(repo: Path) -> tuple[list[dict], int]:
             continue
 
         curr_entries = parse_members(readme)
-        added_n, removed_n = diff_commit_members(prev_entries, curr_entries)
-        if added_n or removed_n:
-            monthly[ym]["added"] += added_n
-            monthly[ym]["rem"] += removed_n
+        added_entries, removed_entries = diff_commit_member_details(prev_entries, curr_entries)
+        if added_entries or removed_entries:
+            monthly[ym]["added"] += len(added_entries)
+            monthly[ym]["rem"] += len(removed_entries)
+            added_by_year[yr].extend(added_entries)
 
         prev_entries = curr_entries
 
@@ -374,7 +394,7 @@ def compute_monthly_series(repo: Path) -> tuple[list[dict], int]:
             m = 1
             y += 1
 
-    return records, len(prev_entries)
+    return records, len(prev_entries), added_by_year
 
 
 THEMES = {
@@ -659,18 +679,39 @@ def build_member_geography(
     return rows
 
 
-def render_continent_table(member_rows: list[tuple[str, str, str, str]]) -> str:
-    """Render the continent summary Markdown table."""
-    counts = Counter(cont for _, _, _, cont in member_rows)
+def render_continent_table(
+    member_rows: list[tuple[str, str, str, str]],
+    target_year: int,
+    added_in_year: list[tuple[str, str]],
+    geo_path: Path,
+) -> str:
+    """Render the continent summary Markdown table including additions in target_year."""
+    total_counts = Counter(cont for _, _, _, cont in member_rows)
+
+    geo_lower: dict[str, str] = {}
+    if geo_path.exists():
+        raw_geo = json.loads(geo_path.read_text(encoding="utf-8"))
+        for k, v in raw_geo.items():
+            if v.get("continent") and v["continent"] != "Unknown":
+                geo_lower[k.lower()] = v["continent"]
+
+    year_counts: Counter[str] = Counter()
+    for name, url in added_in_year:
+        cont = geo_lower.get(name.lower())
+        if not cont:
+            _, cont = resolve_member_geography(name, url)
+        year_counts[cont] += 1
+
+    all_continents = set(total_counts) | set(year_counts)
     lines = [
         "<!-- CONTINENT_TABLE_START -->",
         "",
-        "| Continent | Members |",
-        "| :--- | :---: |",
+        f"| Continent | Members | Added in {target_year} |",
+        "| :--- | :---: | :---: |",
     ]
-    for cont, cnt in sorted(counts.items(), key=lambda kv: (-kv[1], kv[0])):
-        lines.append(f"| {cont} | {cnt} |")
-    lines.append(f"| **Total** | **{len(member_rows)}** |")
+    for cont in sorted(all_continents, key=lambda c: (-total_counts[c], -year_counts[c], c)):
+        lines.append(f"| {cont} | {total_counts[cont]} | {year_counts[cont]} |")
+    lines.append(f"| **Total** | **{len(member_rows)}** | **{len(added_in_year)}** |")
     lines.extend(["", "<!-- CONTINENT_TABLE_END -->"])
     return "\n".join(lines)
 
@@ -740,7 +781,7 @@ def main() -> None:
     args = parser.parse_args()
 
     repo = args.repo.resolve()
-    records, current_count = compute_monthly_series(repo)
+    records, current_count, added_by_year = compute_monthly_series(repo)
 
     for theme in ("light", "dark"):
         svg_path = repo / f"growth-{theme}.svg"
@@ -756,7 +797,13 @@ def main() -> None:
             members = parse_members(readme_text)
             geo_path = repo / ".github" / "scripts" / "member_geography.json"
             member_rows = build_member_geography(members, geo_path, readme_text)
-            continent_block = render_continent_table(member_rows)
+            target_year = records[-1]["year"]
+            continent_block = render_continent_table(
+                member_rows,
+                target_year,
+                added_by_year.get(target_year, []),
+                geo_path,
+            )
             members_block = render_members_table(member_rows)
 
         update_readme(
