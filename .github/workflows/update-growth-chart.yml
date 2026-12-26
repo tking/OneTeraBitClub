@@ -7,6 +7,7 @@ on:
     paths:
       - README.md
       - .github/scripts/update_growth_chart.py
+      - .github/scripts/member_geography.json
       - .github/workflows/update-growth-chart.yml
   workflow_dispatch:
 
@@ -28,16 +29,16 @@ jobs:
         with:
           python-version: "3.12"
 
-      - name: Regenerate growth charts and yearly table
-        run: python3 .github/scripts/update_growth_chart.py --update-count --update-table
+      - name: Regenerate growth charts and tables
+        run: python3 .github/scripts/update_growth_chart.py --update-count --update-table --update-geo
 
-      - name: Commit updated charts if changed
+      - name: Commit updated charts and tables if changed
         run: |
-          if [ -n "$(git status --porcelain growth-light.svg growth-dark.svg README.md)" ]; then
+          if [ -n "$(git status --porcelain growth-light.svg growth-dark.svg README.md .github/scripts/member_geography.json)" ]; then
             git config user.name "github-actions[bot]"
             git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-            git add growth-light.svg growth-dark.svg README.md
-            git commit -m "chore: update growth chart"
+            git add growth-light.svg growth-dark.svg README.md .github/scripts/member_geography.json
+            git commit -m "chore: update growth chart and tables"
             git push
           else
             echo "No changes to commit."

@@ -5,9 +5,12 @@ from __future__ import annotations
 
 import argparse
 import datetime as dt
+import json
 import re
 import subprocess
-from collections import defaultdict
+import urllib.parse
+import urllib.request
+from collections import Counter, defaultdict
 from pathlib import Path
 from xml.sax.saxutils import escape
 
@@ -17,6 +20,160 @@ TABLE_RE = re.compile(
     r"<!-- GROWTH_TABLE_START -->.*?<!-- GROWTH_TABLE_END -->",
     re.DOTALL,
 )
+CONTINENT_TABLE_RE = re.compile(
+    r"<!-- CONTINENT_TABLE_START -->.*?<!-- CONTINENT_TABLE_END -->",
+    re.DOTALL,
+)
+MEMBERS_TABLE_RE = re.compile(
+    r"<!-- MEMBERS_TABLE_START -->.*?<!-- MEMBERS_TABLE_END -->",
+    re.DOTALL,
+)
+
+# Common city -> (Country, Continent) for multi-location IXP names (e.g. "DE-CIX <City>", "Equinix <City>")
+CITY_GEO: dict[str, tuple[str, str]] = {
+    "amsterdam": ("Netherlands", "Europe"),
+    "ashburn": ("United States", "North America"),
+    "atlanta": ("United States", "North America"),
+    "barcelona": ("Spain", "Europe"),
+    "berlin": ("Germany", "Europe"),
+    "bogota": ("Colombia", "South America"),
+    "boston": ("United States", "North America"),
+    "brasilia": ("Brazil", "South America"),
+    "brasília": ("Brazil", "South America"),
+    "brussels": ("Belgium", "Europe"),
+    "bucharest": ("Romania", "Europe"),
+    "budapest": ("Hungary", "Europe"),
+    "buenos aires": ("Argentina", "South America"),
+    "chicago": ("United States", "North America"),
+    "copenhagen": ("Denmark", "Europe"),
+    "dallas": ("United States", "North America"),
+    "denver": ("United States", "North America"),
+    "dubai": ("United Arab Emirates", "Asia"),
+    "dublin": ("Ireland", "Europe"),
+    "dusseldorf": ("Germany", "Europe"),
+    "düsseldorf": ("Germany", "Europe"),
+    "fortaleza": ("Brazil", "South America"),
+    "fortalzea": ("Brazil", "South America"),
+    "frankfurt": ("Germany", "Europe"),
+    "geneva": ("Switzerland", "Europe"),
+    "hamburg": ("Germany", "Europe"),
+    "helsinki": ("Finland", "Europe"),
+    "hong kong": ("Hong Kong", "Asia"),
+    "houston": ("United States", "North America"),
+    "istanbul": ("Turkey", "Europe"),
+    "jakarta": ("Indonesia", "Asia"),
+    "johannesburg": ("South Africa", "Africa"),
+    "kuala lumpur": ("Malaysia", "Asia"),
+    "lagos": ("Nigeria", "Africa"),
+    "lisbon": ("Portugal", "Europe"),
+    "london": ("United Kingdom", "Europe"),
+    "los angeles": ("United States", "North America"),
+    "madrid": ("Spain", "Europe"),
+    "manchester": ("United Kingdom", "Europe"),
+    "manila": ("Philippines", "Asia"),
+    "marseille": ("France", "Europe"),
+    "melbourne": ("Australia", "Oceania"),
+    "mexico city": ("Mexico", "North America"),
+    "miami": ("United States", "North America"),
+    "milan": ("Italy", "Europe"),
+    "montreal": ("Canada", "North America"),
+    "moscow": ("Russia", "Europe"),
+    "mumbai": ("India", "Asia"),
+    "munich": ("Germany", "Europe"),
+    "new york": ("United States", "North America"),
+    "osaka": ("Japan", "Asia"),
+    "oslo": ("Norway", "Europe"),
+    "palermo": ("Italy", "Europe"),
+    "paris": ("France", "Europe"),
+    "perth": ("Australia", "Oceania"),
+    "phoenix": ("United States", "North America"),
+    "porto alegre": ("Brazil", "South America"),
+    "prague": ("Czechia", "Europe"),
+    "rio de janeiro": ("Brazil", "South America"),
+    "riyadh": ("Saudi Arabia", "Asia"),
+    "rome": ("Italy", "Europe"),
+    "san jose": ("United States", "North America"),
+    "santiago": ("Chile", "South America"),
+    "sao paulo": ("Brazil", "South America"),
+    "são paulo": ("Brazil", "South America"),
+    "seattle": ("United States", "North America"),
+    "seoul": ("South Korea", "Asia"),
+    "silicon valley": ("United States", "North America"),
+    "singapore": ("Singapore", "Asia"),
+    "sofia": ("Bulgaria", "Europe"),
+    "stockholm": ("Sweden", "Europe"),
+    "sydney": ("Australia", "Oceania"),
+    "taipei": ("Taiwan", "Asia"),
+    "tokyo": ("Japan", "Asia"),
+    "toronto": ("Canada", "North America"),
+    "vienna": ("Austria", "Europe"),
+    "warsaw": ("Poland", "Europe"),
+    "washington": ("United States", "North America"),
+    "washington dc": ("United States", "North America"),
+    "zurich": ("Switzerland", "Europe"),
+    "zürich": ("Switzerland", "Europe"),
+}
+
+# ISO 3166-1 alpha-2 -> (Country, Continent)
+ISO2_GEO: dict[str, tuple[str, str]] = {
+    "AE": ("United Arab Emirates", "Asia"),
+    "AR": ("Argentina", "South America"),
+    "AT": ("Austria", "Europe"),
+    "AU": ("Australia", "Oceania"),
+    "BE": ("Belgium", "Europe"),
+    "BG": ("Bulgaria", "Europe"),
+    "BR": ("Brazil", "South America"),
+    "CA": ("Canada", "North America"),
+    "CH": ("Switzerland", "Europe"),
+    "CL": ("Chile", "South America"),
+    "CN": ("China", "Asia"),
+    "CO": ("Colombia", "South America"),
+    "CZ": ("Czechia", "Europe"),
+    "DE": ("Germany", "Europe"),
+    "DK": ("Denmark", "Europe"),
+    "EG": ("Egypt", "Africa"),
+    "ES": ("Spain", "Europe"),
+    "FI": ("Finland", "Europe"),
+    "FR": ("France", "Europe"),
+    "GB": ("United Kingdom", "Europe"),
+    "GR": ("Greece", "Europe"),
+    "HK": ("Hong Kong", "Asia"),
+    "HU": ("Hungary", "Europe"),
+    "ID": ("Indonesia", "Asia"),
+    "IE": ("Ireland", "Europe"),
+    "IL": ("Israel", "Asia"),
+    "IN": ("India", "Asia"),
+    "IT": ("Italy", "Europe"),
+    "JP": ("Japan", "Asia"),
+    "KE": ("Kenya", "Africa"),
+    "KR": ("South Korea", "Asia"),
+    "LU": ("Luxembourg", "Europe"),
+    "MX": ("Mexico", "North America"),
+    "MY": ("Malaysia", "Asia"),
+    "NG": ("Nigeria", "Africa"),
+    "NL": ("Netherlands", "Europe"),
+    "NO": ("Norway", "Europe"),
+    "NZ": ("New Zealand", "Oceania"),
+    "PE": ("Peru", "South America"),
+    "PH": ("Philippines", "Asia"),
+    "PL": ("Poland", "Europe"),
+    "PT": ("Portugal", "Europe"),
+    "RO": ("Romania", "Europe"),
+    "RS": ("Serbia", "Europe"),
+    "RU": ("Russia", "Europe"),
+    "SA": ("Saudi Arabia", "Asia"),
+    "SE": ("Sweden", "Europe"),
+    "SG": ("Singapore", "Asia"),
+    "SK": ("Slovakia", "Europe"),
+    "TH": ("Thailand", "Asia"),
+    "TR": ("Turkey", "Europe"),
+    "TW": ("Taiwan", "Asia"),
+    "UA": ("Ukraine", "Europe"),
+    "UK": ("United Kingdom", "Europe"),
+    "US": ("United States", "North America"),
+    "VN": ("Vietnam", "Asia"),
+    "ZA": ("South Africa", "Africa"),
+}
 
 
 def git_commits(repo: Path) -> list[tuple[str, str, str]]:
@@ -344,8 +501,160 @@ def render_yearly_table(records: list[dict]) -> str:
     return "\n".join(lines)
 
 
-def update_readme(readme_path: Path, count: int, table_block: str, update_count: bool, update_table: bool) -> bool:
-    """Update member count and/or yearly growth table in README.md."""
+def parse_existing_members_table(readme_text: str) -> dict[str, dict[str, str]]:
+    """Read any existing member rows from README.md so manual PR table edits are preserved."""
+    m = MEMBERS_TABLE_RE.search(readme_text)
+    if not m:
+        return {}
+    parsed: dict[str, dict[str, str]] = {}
+    for line in m.group(0).splitlines():
+        s = line.strip()
+        if not s.startswith("|"):
+            continue
+        cells = [c.strip() for c in s.strip("|").split("|")]
+        if len(cells) != 4 or not cells[0].isdigit():
+            continue
+        member, country, continent = cells[1], cells[2], cells[3]
+        if country and continent and country != "Unknown" and continent != "Unknown":
+            parsed[member] = {"country": country, "continent": continent}
+    return parsed
+
+
+def _map_peeringdb_continent(iso_continent: str, region_continent: str) -> str:
+    rc = region_continent.strip()
+    if rc == "Middle East":
+        return "Asia"
+    if rc == "Australia":
+        return "Oceania"
+    if rc in {"Europe", "Asia", "North America", "South America", "Africa", "Oceania"}:
+        return rc
+    return iso_continent
+
+
+def _lookup_peeringdb(name: str) -> tuple[str, str] | None:
+    """Query PeeringDB public API by IX name; returns (Country, Continent) or None."""
+    for param in ("name", "name__icontains"):
+        qs = urllib.parse.urlencode({param: name, "limit": 5})
+        url = f"https://www.peeringdb.com/api/ix?{qs}"
+        try:
+            req = urllib.request.Request(url, headers={"User-Agent": "OneTeraBitClub-Updater/1.0"})
+            with urllib.request.urlopen(req, timeout=5) as resp:
+                payload = json.loads(resp.read().decode("utf-8"))
+        except Exception:
+            return None
+        rows = payload.get("data") or []
+        if not rows:
+            continue
+        code = (rows[0].get("country") or "").upper()
+        if code in ISO2_GEO:
+            country, iso_cont = ISO2_GEO[code]
+            continent = _map_peeringdb_continent(iso_cont, rows[0].get("region_continent") or "")
+            return country, continent
+    return None
+
+
+def resolve_member_geography(name: str, url: str) -> tuple[str, str]:
+    """Infer (Country, Continent) for a newly added IXP using city, PeeringDB, and ccTLD."""
+    lower_name = name.lower()
+    for city in sorted(CITY_GEO, key=len, reverse=True):
+        if re.search(rf"(?<![a-z]){re.escape(city)}(?![a-z])", lower_name):
+            return CITY_GEO[city]
+
+    pdb = _lookup_peeringdb(name)
+    if pdb:
+        return pdb
+
+    if url:
+        host = urllib.parse.urlparse(url).hostname or ""
+        tld = host.rsplit(".", 1)[-1].upper() if "." in host else ""
+        if tld in ISO2_GEO:
+            return ISO2_GEO[tld]
+
+    return "Unknown", "Unknown"
+
+
+def build_member_geography(
+    members: list[tuple[str, str]],
+    geo_path: Path,
+    readme_text: str,
+) -> list[tuple[str, str, str]]:
+    """Return [(member, country, continent), ...] and update geo_path for any newly resolved IXPs."""
+    geo_data: dict[str, dict[str, str]] = {}
+    if geo_path.exists():
+        geo_data = json.loads(geo_path.read_text(encoding="utf-8"))
+
+    table_overrides = parse_existing_members_table(readme_text)
+    updated_geo = False
+
+    rows: list[tuple[str, str, str]] = []
+    for name, url in members:
+        if name in table_overrides:
+            info = table_overrides[name]
+            if geo_data.get(name) != info:
+                geo_data[name] = info
+                updated_geo = True
+        elif name in geo_data and geo_data[name].get("country") != "Unknown":
+            info = geo_data[name]
+        else:
+            country, continent = resolve_member_geography(name, url)
+            info = {"country": country, "continent": continent}
+            if country != "Unknown":
+                geo_data[name] = info
+                updated_geo = True
+        rows.append((name, info["country"], info["continent"]))
+
+    if updated_geo:
+        sorted_geo = dict(sorted(geo_data.items(), key=lambda kv: kv[0].lower()))
+        geo_path.write_text(
+            json.dumps(sorted_geo, indent=2, ensure_ascii=False) + "\n",
+            encoding="utf-8",
+        )
+
+    return rows
+
+
+def render_continent_table(member_rows: list[tuple[str, str, str]]) -> str:
+    """Render the continent summary Markdown table."""
+    counts = Counter(cont for _, _, cont in member_rows)
+    lines = [
+        "<!-- CONTINENT_TABLE_START -->",
+        "",
+        "| Continent | Members |",
+        "| :--- | :---: |",
+    ]
+    for cont, cnt in sorted(counts.items(), key=lambda kv: (-kv[1], kv[0])):
+        lines.append(f"| {cont} | {cnt} |")
+    lines.append(f"| **Total** | **{len(member_rows)}** |")
+    lines.extend(["", "<!-- CONTINENT_TABLE_END -->"])
+    return "\n".join(lines)
+
+
+def render_members_table(member_rows: list[tuple[str, str, str]]) -> str:
+    """Render the full members geography Markdown table."""
+    lines = [
+        "<!-- MEMBERS_TABLE_START -->",
+        "",
+        "| # | Member | Country of Origin | Continent |",
+        "| :---: | :--- | :--- | :--- |",
+    ]
+    for idx, (name, country, continent) in enumerate(member_rows, 1):
+        safe_name = name.replace("|", "\\|")
+        lines.append(f"| {idx} | {safe_name} | {country} | {continent} |")
+    lines.extend(["", "<!-- MEMBERS_TABLE_END -->"])
+    return "\n".join(lines)
+
+
+def update_readme(
+    readme_path: Path,
+    count: int,
+    table_block: str,
+    continent_block: str | None,
+    members_block: str | None,
+    update_count: bool,
+    update_table: bool,
+    update_geo: bool,
+) -> bool:
+    """Update member count, yearly growth table, and geography tables in README.md."""
     text = readme_path.read_text(encoding="utf-8")
     new_text = text
     if update_count:
@@ -355,6 +664,17 @@ def update_readme(readme_path: Path, count: int, table_block: str, update_count:
             new_text = TABLE_RE.sub(lambda _m: table_block, new_text, count=1)
         else:
             raise RuntimeError("GROWTH_TABLE markers not found in README.md")
+    if update_geo:
+        if continent_block is None or members_block is None:
+            raise RuntimeError("Geography tables missing")
+        if CONTINENT_TABLE_RE.search(new_text):
+            new_text = CONTINENT_TABLE_RE.sub(lambda _m: continent_block, new_text, count=1)
+        else:
+            raise RuntimeError("CONTINENT_TABLE markers not found in README.md")
+        if MEMBERS_TABLE_RE.search(new_text):
+            new_text = MEMBERS_TABLE_RE.sub(lambda _m: members_block, new_text, count=1)
+        else:
+            raise RuntimeError("MEMBERS_TABLE markers not found in README.md")
     if new_text != text:
         readme_path.write_text(new_text, encoding="utf-8")
         return True
@@ -366,6 +686,7 @@ def main() -> None:
     parser.add_argument("--repo", type=Path, default=Path("."))
     parser.add_argument("--update-count", action="store_true")
     parser.add_argument("--update-table", action="store_true")
+    parser.add_argument("--update-geo", action="store_true")
     args = parser.parse_args()
 
     repo = args.repo.resolve()
@@ -375,14 +696,28 @@ def main() -> None:
         svg_path = repo / f"growth-{theme}.svg"
         svg_path.write_text(render_svg(records, theme), encoding="utf-8")
 
-    if args.update_count or args.update_table:
+    if args.update_count or args.update_table or args.update_geo:
+        readme_path = repo / "README.md"
+        readme_text = readme_path.read_text(encoding="utf-8")
         table_block = render_yearly_table(records)
+        continent_block = None
+        members_block = None
+        if args.update_geo:
+            members = parse_members(readme_text)
+            geo_path = repo / ".github" / "scripts" / "member_geography.json"
+            member_rows = build_member_geography(members, geo_path, readme_text)
+            continent_block = render_continent_table(member_rows)
+            members_block = render_members_table(member_rows)
+
         update_readme(
-            repo / "README.md",
+            readme_path,
             current_count,
             table_block,
+            continent_block,
+            members_block,
             update_count=args.update_count,
             update_table=args.update_table,
+            update_geo=args.update_geo,
         )
 
     print(

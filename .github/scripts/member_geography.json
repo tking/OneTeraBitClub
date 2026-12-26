@@ -1,0 +1,350 @@
+{
+  "1-IX.EU": {
+    "country": "Poland",
+    "continent": "Europe"
+  },
+  "AMS-IX Amsterdam": {
+    "country": "Netherlands",
+    "continent": "Europe"
+  },
+  "BBIX Osaka": {
+    "country": "Japan",
+    "continent": "Asia"
+  },
+  "BBIX Singapore": {
+    "country": "Singapore",
+    "continent": "Asia"
+  },
+  "BBIX Tokyo": {
+    "country": "Japan",
+    "continent": "Asia"
+  },
+  "BCIX": {
+    "country": "Germany",
+    "continent": "Europe"
+  },
+  "Budapest Internet Exchange (BIX)": {
+    "country": "Hungary",
+    "continent": "Europe"
+  },
+  "Bulgarian Internet eXchange (BIX.bg)": {
+    "country": "Bulgaria",
+    "continent": "Europe"
+  },
+  "CABASE": {
+    "country": "Argentina",
+    "continent": "South America"
+  },
+  "CIX-ATL": {
+    "country": "United States",
+    "continent": "North America"
+  },
+  "DE-CIX Chicago": {
+    "country": "United States",
+    "continent": "North America"
+  },
+  "DE-CIX Dallas": {
+    "country": "United States",
+    "continent": "North America"
+  },
+  "DE-CIX Frankfurt": {
+    "country": "Germany",
+    "continent": "Europe"
+  },
+  "DE-CIX Madrid": {
+    "country": "Spain",
+    "continent": "Europe"
+  },
+  "DE-CIX Mumbai": {
+    "country": "India",
+    "continent": "Asia"
+  },
+  "DE-CIX New York": {
+    "country": "United States",
+    "continent": "North America"
+  },
+  "DETROITIX": {
+    "country": "United States",
+    "continent": "North America"
+  },
+  "dtel-ix": {
+    "country": "Ukraine",
+    "continent": "Europe"
+  },
+  "EdgeIX Sydney": {
+    "country": "Australia",
+    "continent": "Oceania"
+  },
+  "EPIX.Katowice": {
+    "country": "Poland",
+    "continent": "Europe"
+  },
+  "EPIX.Warsaw": {
+    "country": "Poland",
+    "continent": "Europe"
+  },
+  "Equinix Chicago": {
+    "country": "United States",
+    "continent": "North America"
+  },
+  "Equinix Dallas": {
+    "country": "United States",
+    "continent": "North America"
+  },
+  "Equinix Hong Kong": {
+    "country": "Hong Kong",
+    "continent": "Asia"
+  },
+  "Equinix Miami": {
+    "country": "United States",
+    "continent": "North America"
+  },
+  "Equinix New York": {
+    "country": "United States",
+    "continent": "North America"
+  },
+  "Equinix San Jose": {
+    "country": "United States",
+    "continent": "North America"
+  },
+  "Equinix Sao Paulo": {
+    "country": "Brazil",
+    "continent": "South America"
+  },
+  "Equinix Singapore": {
+    "country": "Singapore",
+    "continent": "Asia"
+  },
+  "Equinix Sydney": {
+    "country": "Australia",
+    "continent": "Oceania"
+  },
+  "Equinix Tokyo": {
+    "country": "Japan",
+    "continent": "Asia"
+  },
+  "Equinix Warsaw": {
+    "country": "Poland",
+    "continent": "Europe"
+  },
+  "Equinix Washington DC": {
+    "country": "United States",
+    "continent": "North America"
+  },
+  "ERA-IX": {
+    "country": "Netherlands",
+    "continent": "Europe"
+  },
+  "Espanix": {
+    "country": "Spain",
+    "continent": "Europe"
+  },
+  "FL-IX": {
+    "country": "United States",
+    "continent": "North America"
+  },
+  "France-IX Paris": {
+    "country": "France",
+    "continent": "Europe"
+  },
+  "Frys-IX": {
+    "country": "Netherlands",
+    "continent": "Europe"
+  },
+  "GetaFIX Manila": {
+    "country": "Philippines",
+    "continent": "Asia"
+  },
+  "giganet.ua": {
+    "country": "Ukraine",
+    "continent": "Europe"
+  },
+  "GNM-IX": {
+    "country": "Netherlands",
+    "continent": "Europe"
+  },
+  "GR-IX.gr": {
+    "country": "Greece",
+    "continent": "Europe"
+  },
+  "HKIX": {
+    "country": "Hong Kong",
+    "continent": "Asia"
+  },
+  "IIX Jakarta": {
+    "country": "Indonesia",
+    "continent": "Asia"
+  },
+  "INEX": {
+    "country": "Ireland",
+    "continent": "Europe"
+  },
+  "Internet Exchange Point of Nigeria (IXPN)": {
+    "country": "Nigeria",
+    "continent": "Africa"
+  },
+  "IX-Denver": {
+    "country": "United States",
+    "continent": "North America"
+  },
+  "IX.br Brasília": {
+    "country": "Brazil",
+    "continent": "South America"
+  },
+  "IX.br Fortalzea": {
+    "country": "Brazil",
+    "continent": "South America"
+  },
+  "IX.br Porto Alegre": {
+    "country": "Brazil",
+    "continent": "South America"
+  },
+  "IX.br Rio de Janeiro": {
+    "country": "Brazil",
+    "continent": "South America"
+  },
+  "IX.br São Paulo": {
+    "country": "Brazil",
+    "continent": "South America"
+  },
+  "JKT-IX": {
+    "country": "Indonesia",
+    "continent": "Asia"
+  },
+  "JPIX Tokyo": {
+    "country": "Japan",
+    "continent": "Asia"
+  },
+  "JPNAP Osaka": {
+    "country": "Japan",
+    "continent": "Asia"
+  },
+  "JPNAP Tokyo": {
+    "country": "Japan",
+    "continent": "Asia"
+  },
+  "KCIX": {
+    "country": "United States",
+    "continent": "North America"
+  },
+  "LINX LON1": {
+    "country": "United Kingdom",
+    "continent": "Europe"
+  },
+  "LINX LON2": {
+    "country": "United Kingdom",
+    "continent": "Europe"
+  },
+  "LONAP": {
+    "country": "United Kingdom",
+    "continent": "Europe"
+  },
+  "Megaport MegaIX Frankfurt": {
+    "country": "Germany",
+    "continent": "Europe"
+  },
+  "MICE": {
+    "country": "United States",
+    "continent": "North America"
+  },
+  "MIX": {
+    "country": "Italy",
+    "continent": "Europe"
+  },
+  "MSK-IX": {
+    "country": "Russia",
+    "continent": "Europe"
+  },
+  "Namex IXP": {
+    "country": "Italy",
+    "continent": "Europe"
+  },
+  "NAPAfrica": {
+    "country": "South Africa",
+    "continent": "Africa"
+  },
+  "Netix.net": {
+    "country": "Bulgaria",
+    "continent": "Europe"
+  },
+  "NetNod Stockholm": {
+    "country": "Sweden",
+    "continent": "Europe"
+  },
+  "NIX.CZ": {
+    "country": "Czechia",
+    "continent": "Europe"
+  },
+  "NLix": {
+    "country": "Netherlands",
+    "continent": "Europe"
+  },
+  "NYIIX New York": {
+    "country": "United States",
+    "continent": "North America"
+  },
+  "OpenIXP": {
+    "country": "Indonesia",
+    "continent": "Asia"
+  },
+  "peering.cz": {
+    "country": "Czechia",
+    "continent": "Europe"
+  },
+  "PIT Chile": {
+    "country": "Chile",
+    "continent": "South America"
+  },
+  "SAIX": {
+    "country": "Saudi Arabia",
+    "continent": "Asia"
+  },
+  "Serbian Open Exchange": {
+    "country": "Serbia",
+    "continent": "Europe"
+  },
+  "SGIX": {
+    "country": "Singapore",
+    "continent": "Asia"
+  },
+  "SIX": {
+    "country": "United States",
+    "continent": "North America"
+  },
+  "SIX.SK": {
+    "country": "Slovakia",
+    "continent": "Europe"
+  },
+  "Speed-IX": {
+    "country": "Netherlands",
+    "continent": "Europe"
+  },
+  "SwissIX": {
+    "country": "Switzerland",
+    "continent": "Europe"
+  },
+  "THINX Warsaw": {
+    "country": "Poland",
+    "continent": "Europe"
+  },
+  "Torix": {
+    "country": "Canada",
+    "continent": "North America"
+  },
+  "TPIX": {
+    "country": "Poland",
+    "continent": "Europe"
+  },
+  "True-IX": {
+    "country": "Thailand",
+    "continent": "Asia"
+  },
+  "UAE-IX": {
+    "country": "United Arab Emirates",
+    "continent": "Asia"
+  },
+  "VIX": {
+    "country": "Austria",
+    "continent": "Europe"
+  }
+}

@@ -115,6 +115,120 @@ The selected members of the "1 TeraBit Club" are (as of 08/28/2026):
 
 <!-- GROWTH_TABLE_END -->
 
+## Members by Geography
+
+### Summary by Continent
+
+<!-- CONTINENT_TABLE_START -->
+
+| Continent | Members |
+| :--- | :---: |
+| Europe | 38 |
+| Asia | 19 |
+| North America | 18 |
+| South America | 8 |
+| Africa | 2 |
+| Oceania | 2 |
+| **Total** | **87** |
+
+<!-- CONTINENT_TABLE_END -->
+
+### Members Table
+
+<!-- MEMBERS_TABLE_START -->
+
+| # | Member | Country of Origin | Continent |
+| :---: | :--- | :--- | :--- |
+| 1 | AMS-IX Amsterdam | Netherlands | Europe |
+| 2 | BBIX Tokyo | Japan | Asia |
+| 3 | BBIX Osaka | Japan | Asia |
+| 4 | BBIX Singapore | Singapore | Asia |
+| 5 | BCIX | Germany | Europe |
+| 6 | Budapest Internet Exchange (BIX) | Hungary | Europe |
+| 7 | Bulgarian Internet eXchange (BIX.bg) | Bulgaria | Europe |
+| 8 | CABASE | Argentina | South America |
+| 9 | CIX-ATL | United States | North America |
+| 10 | DE-CIX Chicago | United States | North America |
+| 11 | DE-CIX Dallas | United States | North America |
+| 12 | DE-CIX Frankfurt | Germany | Europe |
+| 13 | DE-CIX Madrid | Spain | Europe |
+| 14 | DE-CIX Mumbai | India | Asia |
+| 15 | DE-CIX New York | United States | North America |
+| 16 | DETROITIX | United States | North America |
+| 17 | dtel-ix | Ukraine | Europe |
+| 18 | EdgeIX Sydney | Australia | Oceania |
+| 19 | EPIX.Katowice | Poland | Europe |
+| 20 | EPIX.Warsaw | Poland | Europe |
+| 21 | Equinix Chicago | United States | North America |
+| 22 | Equinix Dallas | United States | North America |
+| 23 | Equinix Hong Kong | Hong Kong | Asia |
+| 24 | Equinix Miami | United States | North America |
+| 25 | Equinix New York | United States | North America |
+| 26 | Equinix San Jose | United States | North America |
+| 27 | Equinix Sao Paulo | Brazil | South America |
+| 28 | Equinix Singapore | Singapore | Asia |
+| 29 | Equinix Sydney | Australia | Oceania |
+| 30 | Equinix Tokyo | Japan | Asia |
+| 31 | Equinix Warsaw | Poland | Europe |
+| 32 | Equinix Washington DC | United States | North America |
+| 33 | ERA-IX | Netherlands | Europe |
+| 34 | Espanix | Spain | Europe |
+| 35 | FL-IX | United States | North America |
+| 36 | France-IX Paris | France | Europe |
+| 37 | Frys-IX | Netherlands | Europe |
+| 38 | GetaFIX Manila | Philippines | Asia |
+| 39 | giganet.ua | Ukraine | Europe |
+| 40 | GNM-IX | Netherlands | Europe |
+| 41 | GR-IX.gr | Greece | Europe |
+| 42 | HKIX | Hong Kong | Asia |
+| 43 | IIX Jakarta | Indonesia | Asia |
+| 44 | INEX | Ireland | Europe |
+| 45 | Internet Exchange Point of Nigeria (IXPN) | Nigeria | Africa |
+| 46 | IX-Denver | United States | North America |
+| 47 | IX.br Brasília | Brazil | South America |
+| 48 | IX.br Fortalzea | Brazil | South America |
+| 49 | IX.br Rio de Janeiro | Brazil | South America |
+| 50 | IX.br São Paulo | Brazil | South America |
+| 51 | IX.br Porto Alegre | Brazil | South America |
+| 52 | JKT-IX | Indonesia | Asia |
+| 53 | JPIX Tokyo | Japan | Asia |
+| 54 | JPNAP Osaka | Japan | Asia |
+| 55 | JPNAP Tokyo | Japan | Asia |
+| 56 | KCIX | United States | North America |
+| 57 | LINX LON1 | United Kingdom | Europe |
+| 58 | LINX LON2 | United Kingdom | Europe |
+| 59 | LONAP | United Kingdom | Europe |
+| 60 | Megaport MegaIX Frankfurt | Germany | Europe |
+| 61 | MICE | United States | North America |
+| 62 | MIX | Italy | Europe |
+| 63 | MSK-IX | Russia | Europe |
+| 64 | Namex IXP | Italy | Europe |
+| 65 | NAPAfrica | South Africa | Africa |
+| 66 | Netix.net | Bulgaria | Europe |
+| 67 | NetNod Stockholm | Sweden | Europe |
+| 68 | NIX.CZ | Czechia | Europe |
+| 69 | NLix | Netherlands | Europe |
+| 70 | NYIIX New York | United States | North America |
+| 71 | OpenIXP | Indonesia | Asia |
+| 72 | peering.cz | Czechia | Europe |
+| 73 | PIT Chile | Chile | South America |
+| 74 | SAIX | Saudi Arabia | Asia |
+| 75 | Serbian Open Exchange | Serbia | Europe |
+| 76 | SGIX | Singapore | Asia |
+| 77 | SIX | United States | North America |
+| 78 | SIX.SK | Slovakia | Europe |
+| 79 | Speed-IX | Netherlands | Europe |
+| 80 | SwissIX | Switzerland | Europe |
+| 81 | THINX Warsaw | Poland | Europe |
+| 82 | Torix | Canada | North America |
+| 83 | TPIX | Poland | Europe |
+| 84 | True-IX | Thailand | Asia |
+| 85 | UAE-IX | United Arab Emirates | Asia |
+| 86 | VIX | Austria | Europe |
+| 87 | 1-IX.EU | Poland | Europe |
+
+<!-- MEMBERS_TABLE_END -->
+
 Please create a Pull Request if you find a missing member of the "1 TeraBit Club"!
 
 The picture is taken from NAPAfrica. Thanks for creating it! :-)
