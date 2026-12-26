@@ -191,9 +191,49 @@ def git_commits(repo: Path) -> list[tuple[str, str, str]]:
     return commits
 
 
+def parse_member_cell(cell: str) -> tuple[str, str]:
+    """Extract (name, url) from a Markdown table Member cell."""
+    text = cell.strip()
+    m = re.fullmatch(r"\[(.+?)\]\(([^)]+)\)", text)
+    if m:
+        name = m.group(1).replace("\\|", "|").strip()
+        url = m.group(2).strip()
+        return name, url
+    return text.replace("\\|", "|").strip(), ""
+
+
+def parse_table_members(readme_text: str) -> list[tuple[str, str, str, str]]:
+    """Extract (name, url, country, continent) rows from MEMBERS_TABLE in README.md."""
+    m = MEMBERS_TABLE_RE.search(readme_text)
+    if not m:
+        return []
+    rows: list[tuple[str, str, str, str]] = []
+    for raw in m.group(0).splitlines():
+        s = raw.strip()
+        if not s.startswith("|"):
+            continue
+        cells = [c.strip() for c in re.split(r"(?<!\\)\|", s.strip("|"))]
+        if len(cells) < 2:
+            continue
+        idx_cell = cells[0]
+        if idx_cell == "#" or (idx_cell and set(idx_cell) <= set("-: ")):
+            continue
+        if idx_cell and not idx_cell.isdigit():
+            continue
+        name, url = parse_member_cell(cells[1])
+        if not name or name == "Member":
+            continue
+        country = cells[2] if len(cells) >= 3 else ""
+        continent = cells[3] if len(cells) >= 4 else ""
+        if not url and len(cells) >= 5 and cells[4].startswith("http"):
+            url = cells[4]
+        rows.append((name, url, country, continent))
+    return rows
+
+
 def parse_members(readme_text: str) -> list[tuple[str, str]]:
-    """Extract (name, url) tuples from bulleted member entries in README.md."""
-    entries: list[tuple[str, str]] = []
+    """Extract (name, url) tuples from README.md (supporting bullet list and/or members table)."""
+    bullet_entries: list[tuple[str, str]] = []
     for raw in readme_text.splitlines():
         line = raw.strip()
         if not line.startswith("* "):
@@ -201,10 +241,26 @@ def parse_members(readme_text: str) -> list[tuple[str, str]]:
         body = line[2:].strip()
         if ":" in body:
             name, url = body.split(":", 1)
-            entries.append((name.strip(), url.strip()))
+            bullet_entries.append((name.strip(), url.strip()))
         else:
-            entries.append((body, ""))
-    return entries
+            bullet_entries.append((body, ""))
+
+    table_rows = parse_table_members(readme_text)
+    if not table_rows:
+        return bullet_entries
+
+    bullet_urls = {n.lower(): u for n, u in bullet_entries if u}
+    merged: list[tuple[str, str]] = []
+    seen: set[str] = set()
+    for name, url, _, _ in table_rows:
+        resolved_url = url or bullet_urls.get(name.lower(), "")
+        merged.append((name, resolved_url))
+        seen.add(name.lower())
+    for name, url in bullet_entries:
+        if name.lower() not in seen:
+            merged.append((name, url))
+            seen.add(name.lower())
+    return merged
 
 
 def normalize_url(url: str) -> str:
@@ -503,18 +559,8 @@ def render_yearly_table(records: list[dict]) -> str:
 
 def parse_existing_members_table(readme_text: str) -> dict[str, dict[str, str]]:
     """Read any existing member rows from README.md so manual PR table edits are preserved."""
-    m = MEMBERS_TABLE_RE.search(readme_text)
-    if not m:
-        return {}
     parsed: dict[str, dict[str, str]] = {}
-    for line in m.group(0).splitlines():
-        s = line.strip()
-        if not s.startswith("|"):
-            continue
-        cells = [c.strip() for c in s.strip("|").split("|")]
-        if len(cells) != 4 or not cells[0].isdigit():
-            continue
-        member, country, continent = cells[1], cells[2], cells[3]
+    for member, _url, country, continent in parse_table_members(readme_text):
         if country and continent and country != "Unknown" and continent != "Unknown":
             parsed[member] = {"country": country, "continent": continent}
     return parsed
@@ -577,8 +623,8 @@ def build_member_geography(
     members: list[tuple[str, str]],
     geo_path: Path,
     readme_text: str,
-) -> list[tuple[str, str, str]]:
-    """Return [(member, country, continent), ...] and update geo_path for any newly resolved IXPs."""
+) -> list[tuple[str, str, str, str]]:
+    """Return [(member, url, country, continent), ...] and update geo_path for newly resolved IXPs."""
     geo_data: dict[str, dict[str, str]] = {}
     if geo_path.exists():
         geo_data = json.loads(geo_path.read_text(encoding="utf-8"))
@@ -586,7 +632,7 @@ def build_member_geography(
     table_overrides = parse_existing_members_table(readme_text)
     updated_geo = False
 
-    rows: list[tuple[str, str, str]] = []
+    rows: list[tuple[str, str, str, str]] = []
     for name, url in members:
         if name in table_overrides:
             info = table_overrides[name]
@@ -601,7 +647,7 @@ def build_member_geography(
             if country != "Unknown":
                 geo_data[name] = info
                 updated_geo = True
-        rows.append((name, info["country"], info["continent"]))
+        rows.append((name, url, info["country"], info["continent"]))
 
     if updated_geo:
         sorted_geo = dict(sorted(geo_data.items(), key=lambda kv: kv[0].lower()))
@@ -613,9 +659,9 @@ def build_member_geography(
     return rows
 
 
-def render_continent_table(member_rows: list[tuple[str, str, str]]) -> str:
+def render_continent_table(member_rows: list[tuple[str, str, str, str]]) -> str:
     """Render the continent summary Markdown table."""
-    counts = Counter(cont for _, _, cont in member_rows)
+    counts = Counter(cont for _, _, _, cont in member_rows)
     lines = [
         "<!-- CONTINENT_TABLE_START -->",
         "",
@@ -629,17 +675,18 @@ def render_continent_table(member_rows: list[tuple[str, str, str]]) -> str:
     return "\n".join(lines)
 
 
-def render_members_table(member_rows: list[tuple[str, str, str]]) -> str:
-    """Render the full members geography Markdown table."""
+def render_members_table(member_rows: list[tuple[str, str, str, str]]) -> str:
+    """Render the unified members Markdown table with links, country, and continent."""
     lines = [
         "<!-- MEMBERS_TABLE_START -->",
         "",
         "| # | Member | Country of Origin | Continent |",
         "| :---: | :--- | :--- | :--- |",
     ]
-    for idx, (name, country, continent) in enumerate(member_rows, 1):
+    for idx, (name, url, country, continent) in enumerate(member_rows, 1):
         safe_name = name.replace("|", "\\|")
-        lines.append(f"| {idx} | {safe_name} | {country} | {continent} |")
+        member_cell = f"[{safe_name}]({url})" if url else safe_name
+        lines.append(f"| {idx} | {member_cell} | {country} | {continent} |")
     lines.extend(["", "<!-- MEMBERS_TABLE_END -->"])
     return "\n".join(lines)
 
@@ -673,6 +720,9 @@ def update_readme(
             raise RuntimeError("CONTINENT_TABLE markers not found in README.md")
         if MEMBERS_TABLE_RE.search(new_text):
             new_text = MEMBERS_TABLE_RE.sub(lambda _m: members_block, new_text, count=1)
+            # Absorb any bulleted member entries that were added outside the table.
+            new_text = re.sub(r"(?m)^\* .+\n?", "", new_text)
+            new_text = re.sub(r"\n{3,}", "\n\n", new_text)
         else:
             raise RuntimeError("MEMBERS_TABLE markers not found in README.md")
     if new_text != text:
