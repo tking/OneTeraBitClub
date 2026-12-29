@@ -10,97 +10,97 @@ The selected members of the "1 TeraBit Club" are:
 
 <!-- MEMBERS_TABLE_START -->
 
-| # | Member | Country of Origin | Continent |
-| :---: | :--- | :--- | :--- |
-| 1 | [AMS-IX Amsterdam](https://www.ams-ix.net/ams/documentation/total-stats) | Netherlands | Europe |
-| 2 | [BBIX Tokyo](https://www.bbix.net/en/service/ix/traffic-graph/) | Japan | Asia |
-| 3 | [BBIX Osaka](https://www.bbix.net/en/service/ix/traffic-graph/) | Japan | Asia |
-| 4 | [BBIX Singapore](https://www.bbix.net/en/service/ix/traffic-graph/) | Singapore | Asia |
-| 5 | [BCIX](https://www.bcix.de/en/traffic) | Germany | Europe |
-| 6 | [Budapest Internet Exchange (BIX)](https://www.bix.hu/en/index.php?p=graph) | Hungary | Europe |
-| 7 | [Bulgarian Internet eXchange (BIX.bg)](https://www.bix.bg/en/technical_information/traffic_statistics.html) | Bulgaria | Europe |
-| 8 | [CABASE](https://ixp.cabase.org.ar/estadisticas.html) | Argentina | South America |
-| 9 | [CIX-ATL](https://www.communityix.org/cix-atl-networks-traffic/) | United States | North America |
-| 10 | [DE-CIX Chicago](https://www.de-cix.net/en/locations/chicago/statistics) | United States | North America |
-| 11 | [DE-CIX Dallas](https://www.de-cix.net/en/locations/dallas/statistics) | United States | North America |
-| 12 | [DE-CIX Frankfurt](https://de-cix.net/en/locations/frankfurt/statistics) | Germany | Europe |
-| 13 | [DE-CIX Madrid](https://www.de-cix.net/en/locations/madrid/statistics) | Spain | Europe |
-| 14 | [DE-CIX Mumbai](https://www.de-cix.in/de-cix-mumbai/) | India | Asia |
-| 15 | [DE-CIX New York](https://de-cix.net/en/locations/new-york/statistics) | United States | North America |
-| 16 | [DETROITIX](https://www.detroitix.com/#stats) | United States | North America |
-| 17 | [dtel-ix](https://dtel-ix.net/en/ix/st) | Ukraine | Europe |
-| 18 | [EdgeIX Sydney](https://metrics.edgeix.net) | Australia | Oceania |
-| 19 | [EPIX.Katowice](https://www.epix.net.pl/narzedzia/statystyki-epix/) | Poland | Europe |
-| 20 | [EPIX.Warsaw](https://www.epix.net.pl/narzedzia/statystyki-epix/) | Poland | Europe |
-| 21 | [Equinix Chicago](https://ix.equinix.com/home/locations-and-traffic/) | United States | North America |
-| 22 | [Equinix Dallas](https://ix.equinix.com/home/locations-and-traffic/) | United States | North America |
-| 23 | [Equinix Hong Kong](https://ix.equinix.com/home/locations-and-traffic/) | Hong Kong | Asia |
-| 24 | [Equinix Miami](https://ix.equinix.com/home/locations-and-traffic/) | United States | North America |
-| 25 | [Equinix New York](https://ix.equinix.com/home/locations-and-traffic/) | United States | North America |
-| 26 | [Equinix San Jose](https://ix.equinix.com/home/locations-and-traffic/) | United States | North America |
-| 27 | [Equinix Sao Paulo](https://ix.equinix.com/home/locations-and-traffic/) | Brazil | South America |
-| 28 | [Equinix Singapore](https://ix.equinix.com/home/locations-and-traffic/) | Singapore | Asia |
-| 29 | [Equinix Sydney](https://ix.equinix.com/home/locations-and-traffic/) | Australia | Oceania |
-| 30 | [Equinix Tokyo](https://ix.equinix.com/home/locations-and-traffic/) | Japan | Asia |
-| 31 | [Equinix Warsaw](https://ix.equinix.com/home/locations-and-traffic/) | Poland | Europe |
-| 32 | [Equinix Washington DC](https://ix.equinix.com/home/locations-and-traffic/) | United States | North America |
-| 33 | [ERA-IX](https://www.era-ix.com/statistics) | Netherlands | Europe |
-| 34 | [Espanix](https://www.espanix.net/stats/) | Spain | Europe |
-| 35 | [FL-IX](https://www.communityix.org/fl-ix-networks-traffic/) | United States | North America |
-| 36 | [France-IX Paris](https://www.franceix.net/en/infrastructure/statistics/) | France | Europe |
-| 37 | [Frys-IX](https://ixpmanager.frys-ix.net/statistics/ixp) | Netherlands | Europe |
-| 38 | [GetaFIX Manila](https://ixp.getafix.ph/statistics/infrastructure/) | Philippines | Asia |
-| 39 | [giganet.ua](https://giganet.ua/en/service/global-peering) | Ukraine | Europe |
-| 40 | [GNM-IX](https://gnm-ix.net/en) | Netherlands | Europe |
-| 41 | [GR-IX.gr](https://www.gr-ix.gr/traffic/) | Greece | Europe |
-| 42 | [HKIX](https://www.hkix.net/hkix/stat/aggt/hkix-aggregate.html) | Hong Kong | Asia |
-| 43 | [IIX Jakarta](https://nms.iix.net.id/) | Indonesia | Asia |
-| 44 | [INEX](https://www.inex.ie/ixp/statistics/ixp) | Ireland | Europe |
-| 45 | [Internet Exchange Point of Nigeria (IXPN)](https://lg.ixp.net.ng/traffics/3612/AGGREGATE_TRAFFIC/) | Nigeria | Africa |
-| 46 | [IX-Denver](https://ix-denver.org/technical/traffic/) | United States | North America |
-| 47 | [IX.br Brasília](https://ix.br/trafego/agregado/df) | Brazil | South America |
-| 48 | [IX.br Fortalzea](https://ix.br/trafego/agregado/ce) | Brazil | South America |
-| 49 | [IX.br Rio de Janeiro](https://ix.br/trafego/agregado/rj) | Brazil | South America |
-| 50 | [IX.br São Paulo](https://ix.br/trafego/agregado/sp) | Brazil | South America |
-| 51 | [IX.br Porto Alegre](https://ix.br/trafego/agregado/rs) | Brazil | South America |
-| 52 | [JKT-IX](https://ixpmanager.jktix.com/statistics/ixp) | Indonesia | Asia |
-| 53 | [JPIX Tokyo](https://www.jpix.ad.jp/en/technical_traffic.php) | Japan | Asia |
-| 54 | [JPNAP Osaka](https://www.jpnap.net/en/ix/traffic.html#jpnap-osaka-traffic) | Japan | Asia |
-| 55 | [JPNAP Tokyo](https://www.jpnap.net/en/ix/traffic.html#jpnap-tokyo-traffic) | Japan | Asia |
-| 56 | [KCIX](https://www.kcix.net/stats.php) | United States | North America |
-| 57 | [LINX LON1](https://portal.linx.net/services/lans-snmp/lon1) | United Kingdom | Europe |
-| 58 | [LINX LON2](https://portal.linx.net/services/lans-snmp/lon2) | United Kingdom | Europe |
-| 59 | [LINX Manchester](https://portal.linx.net/services/lans-snmp/man1) | United Kingdom | Europe |
-| 60 | [LINX Riyadh](https://portal.linx.net/services/lans-snmp/riy1) | Saudi Arabia | Asia |
-| 61 | [LONAP](https://www.lonap.net/traffic) | United Kingdom | Europe |
-| 62 | [Megaport MegaIX Frankfurt](https://www.megaport.com/solutions/ix-statistics/) | Germany | Europe |
-| 63 | [MICE](http://micelg.usinternet.com/export/graph_2624.html) | United States | North America |
-| 64 | [MIX](https://www.mix-it.net/) | Italy | Europe |
-| 65 | [MSK-IX](https://www.msk-ix.ru/en/traffic/) | Russia | Europe |
-| 66 | [Namex IXP](https://www.namex.it/statistics/) | Italy | Europe |
-| 67 | [NAPAfrica](https://www.napafrica.net/peering-traffic/) | South Africa | Africa |
-| 68 | [Netix.net](https://www.netix.net/graphs) | Bulgaria | Europe |
-| 69 | [NetNod Stockholm](https://www.netnod.se/ix/statistics#region=stockholm) | Sweden | Europe |
-| 70 | [NIX.CZ](https://www.nix.cz/en) | Czechia | Europe |
-| 71 | [NLix](https://www.nl-ix.net/about/about-our-network/eu-stats/) | Netherlands | Europe |
-| 72 | [NYIIX New York](https://www.nyiix.net/locations/nyiix-new-york/nyiix-ny-statistics/) | United States | North America |
-| 73 | [OpenIXP](https://openixp.net/) | Indonesia | Asia |
-| 74 | [peering.cz](https://www.peering.cz/) | Czechia | Europe |
-| 75 | [PIT Chile](https://www.pitchile.cl/wp/graficos-con-indicadores/pit-chile-trafico-total/) | Chile | South America |
-| 76 | [SAIX](https://www.saix.sa/en/services/statistics/) | Saudi Arabia | Asia |
-| 77 | [Serbian Open Exchange](https://www.sox.rs/sr/traffic/) | Serbia | Europe |
-| 78 | [SGIX](https://www.sgix.sg/services/traffic-statistics/) | Singapore | Asia |
-| 79 | [SIX](https://www.seattleix.net/statistics/) | United States | North America |
-| 80 | [SIX.SK](https://www.six.sk/static/traffic-110226.html) | Slovakia | Europe |
-| 81 | [Speed-IX](https://speed-ix.net/statistic/) | Netherlands | Europe |
-| 82 | [SwissIX](https://www.swissix.ch/infrastructure/statistics/) | Switzerland | Europe |
-| 83 | [THINX Warsaw](https://www.atman.pl/en/services/data-connection/thinx-ix/) | Poland | Europe |
-| 84 | [Torix](https://www.torix.ca/traffic-statistics/) | Canada | North America |
-| 85 | [TPIX](http://www.tpix.pl/en/statystyki_en.html) | Poland | Europe |
-| 86 | [True-IX](https://trueix.trueintergateway.com/statistics/ixp) | Thailand | Asia |
-| 87 | [UAE-IX](https://www.uae-ix.net/en/location/traffic-statistics) | United Arab Emirates | Asia |
-| 88 | [VIX](https://www.vix.at/vix_statistics.html) | Austria | Europe |
-| 89 | [1-IX.EU](https://1-ix.eu/) | Poland | Europe |
+| Member | Country of Origin | Continent |
+| :--- | :--- | :--- |
+| [AMS-IX Amsterdam](https://www.ams-ix.net/ams/documentation/total-stats) | Netherlands | Europe |
+| [BBIX Tokyo](https://www.bbix.net/en/service/ix/traffic-graph/) | Japan | Asia |
+| [BBIX Osaka](https://www.bbix.net/en/service/ix/traffic-graph/) | Japan | Asia |
+| [BBIX Singapore](https://www.bbix.net/en/service/ix/traffic-graph/) | Singapore | Asia |
+| [BCIX](https://www.bcix.de/en/traffic) | Germany | Europe |
+| [Budapest Internet Exchange (BIX)](https://www.bix.hu/en/index.php?p=graph) | Hungary | Europe |
+| [Bulgarian Internet eXchange (BIX.bg)](https://www.bix.bg/en/technical_information/traffic_statistics.html) | Bulgaria | Europe |
+| [CABASE](https://ixp.cabase.org.ar/estadisticas.html) | Argentina | South America |
+| [CIX-ATL](https://www.communityix.org/cix-atl-networks-traffic/) | United States | North America |
+| [DE-CIX Chicago](https://www.de-cix.net/en/locations/chicago/statistics) | United States | North America |
+| [DE-CIX Dallas](https://www.de-cix.net/en/locations/dallas/statistics) | United States | North America |
+| [DE-CIX Frankfurt](https://de-cix.net/en/locations/frankfurt/statistics) | Germany | Europe |
+| [DE-CIX Madrid](https://www.de-cix.net/en/locations/madrid/statistics) | Spain | Europe |
+| [DE-CIX Mumbai](https://www.de-cix.in/de-cix-mumbai/) | India | Asia |
+| [DE-CIX New York](https://de-cix.net/en/locations/new-york/statistics) | United States | North America |
+| [DETROITIX](https://www.detroitix.com/#stats) | United States | North America |
+| [dtel-ix](https://dtel-ix.net/en/ix/st) | Ukraine | Europe |
+| [EdgeIX Sydney](https://metrics.edgeix.net) | Australia | Oceania |
+| [EPIX.Katowice](https://www.epix.net.pl/narzedzia/statystyki-epix/) | Poland | Europe |
+| [EPIX.Warsaw](https://www.epix.net.pl/narzedzia/statystyki-epix/) | Poland | Europe |
+| [Equinix Chicago](https://ix.equinix.com/home/locations-and-traffic/) | United States | North America |
+| [Equinix Dallas](https://ix.equinix.com/home/locations-and-traffic/) | United States | North America |
+| [Equinix Hong Kong](https://ix.equinix.com/home/locations-and-traffic/) | Hong Kong | Asia |
+| [Equinix Miami](https://ix.equinix.com/home/locations-and-traffic/) | United States | North America |
+| [Equinix New York](https://ix.equinix.com/home/locations-and-traffic/) | United States | North America |
+| [Equinix San Jose](https://ix.equinix.com/home/locations-and-traffic/) | United States | North America |
+| [Equinix Sao Paulo](https://ix.equinix.com/home/locations-and-traffic/) | Brazil | South America |
+| [Equinix Singapore](https://ix.equinix.com/home/locations-and-traffic/) | Singapore | Asia |
+| [Equinix Sydney](https://ix.equinix.com/home/locations-and-traffic/) | Australia | Oceania |
+| [Equinix Tokyo](https://ix.equinix.com/home/locations-and-traffic/) | Japan | Asia |
+| [Equinix Warsaw](https://ix.equinix.com/home/locations-and-traffic/) | Poland | Europe |
+| [Equinix Washington DC](https://ix.equinix.com/home/locations-and-traffic/) | United States | North America |
+| [ERA-IX](https://www.era-ix.com/statistics) | Netherlands | Europe |
+| [Espanix](https://www.espanix.net/stats/) | Spain | Europe |
+| [FL-IX](https://www.communityix.org/fl-ix-networks-traffic/) | United States | North America |
+| [France-IX Paris](https://www.franceix.net/en/infrastructure/statistics/) | France | Europe |
+| [Frys-IX](https://ixpmanager.frys-ix.net/statistics/ixp) | Netherlands | Europe |
+| [GetaFIX Manila](https://ixp.getafix.ph/statistics/infrastructure/) | Philippines | Asia |
+| [giganet.ua](https://giganet.ua/en/service/global-peering) | Ukraine | Europe |
+| [GNM-IX](https://gnm-ix.net/en) | Netherlands | Europe |
+| [GR-IX.gr](https://www.gr-ix.gr/traffic/) | Greece | Europe |
+| [HKIX](https://www.hkix.net/hkix/stat/aggt/hkix-aggregate.html) | Hong Kong | Asia |
+| [IIX Jakarta](https://nms.iix.net.id/) | Indonesia | Asia |
+| [INEX](https://www.inex.ie/ixp/statistics/ixp) | Ireland | Europe |
+| [Internet Exchange Point of Nigeria (IXPN)](https://lg.ixp.net.ng/traffics/3612/AGGREGATE_TRAFFIC/) | Nigeria | Africa |
+| [IX-Denver](https://ix-denver.org/technical/traffic/) | United States | North America |
+| [IX.br Brasília](https://ix.br/trafego/agregado/df) | Brazil | South America |
+| [IX.br Fortalzea](https://ix.br/trafego/agregado/ce) | Brazil | South America |
+| [IX.br Rio de Janeiro](https://ix.br/trafego/agregado/rj) | Brazil | South America |
+| [IX.br São Paulo](https://ix.br/trafego/agregado/sp) | Brazil | South America |
+| [IX.br Porto Alegre](https://ix.br/trafego/agregado/rs) | Brazil | South America |
+| [JKT-IX](https://ixpmanager.jktix.com/statistics/ixp) | Indonesia | Asia |
+| [JPIX Tokyo](https://www.jpix.ad.jp/en/technical_traffic.php) | Japan | Asia |
+| [JPNAP Osaka](https://www.jpnap.net/en/ix/traffic.html#jpnap-osaka-traffic) | Japan | Asia |
+| [JPNAP Tokyo](https://www.jpnap.net/en/ix/traffic.html#jpnap-tokyo-traffic) | Japan | Asia |
+| [KCIX](https://www.kcix.net/stats.php) | United States | North America |
+| [LINX LON1](https://portal.linx.net/services/lans-snmp/lon1) | United Kingdom | Europe |
+| [LINX LON2](https://portal.linx.net/services/lans-snmp/lon2) | United Kingdom | Europe |
+| [LINX Manchester](https://portal.linx.net/services/lans-snmp/man1) | United Kingdom | Europe |
+| [LINX Riyadh](https://portal.linx.net/services/lans-snmp/riy1) | Saudi Arabia | Asia |
+| [LONAP](https://www.lonap.net/traffic) | United Kingdom | Europe |
+| [Megaport MegaIX Frankfurt](https://www.megaport.com/solutions/ix-statistics/) | Germany | Europe |
+| [MICE](http://micelg.usinternet.com/export/graph_2624.html) | United States | North America |
+| [MIX](https://www.mix-it.net/) | Italy | Europe |
+| [MSK-IX](https://www.msk-ix.ru/en/traffic/) | Russia | Europe |
+| [Namex IXP](https://www.namex.it/statistics/) | Italy | Europe |
+| [NAPAfrica](https://www.napafrica.net/peering-traffic/) | South Africa | Africa |
+| [Netix.net](https://www.netix.net/graphs) | Bulgaria | Europe |
+| [NetNod Stockholm](https://www.netnod.se/ix/statistics#region=stockholm) | Sweden | Europe |
+| [NIX.CZ](https://www.nix.cz/en) | Czechia | Europe |
+| [NLix](https://www.nl-ix.net/about/about-our-network/eu-stats/) | Netherlands | Europe |
+| [NYIIX New York](https://www.nyiix.net/locations/nyiix-new-york/nyiix-ny-statistics/) | United States | North America |
+| [OpenIXP](https://openixp.net/) | Indonesia | Asia |
+| [peering.cz](https://www.peering.cz/) | Czechia | Europe |
+| [PIT Chile](https://www.pitchile.cl/wp/graficos-con-indicadores/pit-chile-trafico-total/) | Chile | South America |
+| [SAIX](https://www.saix.sa/en/services/statistics/) | Saudi Arabia | Asia |
+| [Serbian Open Exchange](https://www.sox.rs/sr/traffic/) | Serbia | Europe |
+| [SGIX](https://www.sgix.sg/services/traffic-statistics/) | Singapore | Asia |
+| [SIX](https://www.seattleix.net/statistics/) | United States | North America |
+| [SIX.SK](https://www.six.sk/static/traffic-110226.html) | Slovakia | Europe |
+| [Speed-IX](https://speed-ix.net/statistic/) | Netherlands | Europe |
+| [SwissIX](https://www.swissix.ch/infrastructure/statistics/) | Switzerland | Europe |
+| [THINX Warsaw](https://www.atman.pl/en/services/data-connection/thinx-ix/) | Poland | Europe |
+| [Torix](https://www.torix.ca/traffic-statistics/) | Canada | North America |
+| [TPIX](http://www.tpix.pl/en/statystyki_en.html) | Poland | Europe |
+| [True-IX](https://trueix.trueintergateway.com/statistics/ixp) | Thailand | Asia |
+| [UAE-IX](https://www.uae-ix.net/en/location/traffic-statistics) | United Arab Emirates | Asia |
+| [VIX](https://www.vix.at/vix_statistics.html) | Austria | Europe |
+| [1-IX.EU](https://1-ix.eu/) | Poland | Europe |
 
 <!-- MEMBERS_TABLE_END -->
 

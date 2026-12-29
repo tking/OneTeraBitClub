@@ -251,25 +251,36 @@ def parse_table_members(readme_text: str) -> list[tuple[str, str, str, str]]:
     if not m:
         return []
     rows: list[tuple[str, str, str, str]] = []
+    has_index_col: bool | None = None
     for raw in m.group(0).splitlines():
         s = raw.strip()
         if not s.startswith("|"):
             continue
         cells = [c.strip() for c in re.split(r"(?<!\\)\|", s.strip("|"))]
-        if len(cells) < 2:
+        if not cells:
             continue
-        idx_cell = cells[0]
-        if idx_cell == "#" or (idx_cell and set(idx_cell) <= set("-: ")):
+        if cells[0] == "#":
+            has_index_col = True
             continue
-        if idx_cell and not idx_cell.isdigit():
+        if cells[0] == "Member":
+            has_index_col = False
             continue
-        name, url = parse_member_cell(cells[1])
+        if all(c and set(c) <= set("-: ") for c in cells):
+            continue
+
+        use_index = has_index_col if has_index_col is not None else (
+            len(cells) >= 4 and (cells[0] == "" or cells[0].isdigit())
+        )
+        offset = 1 if use_index else 0
+        if len(cells) <= offset:
+            continue
+        name, url = parse_member_cell(cells[offset])
         if not name or name == "Member":
             continue
-        country = cells[2] if len(cells) >= 3 else ""
-        continent = cells[3] if len(cells) >= 4 else ""
-        if not url and len(cells) >= 5 and cells[4].startswith("http"):
-            url = cells[4]
+        country = cells[offset + 1] if len(cells) > offset + 1 else ""
+        continent = cells[offset + 2] if len(cells) > offset + 2 else ""
+        if not url and len(cells) > offset + 3 and cells[offset + 3].startswith("http"):
+            url = cells[offset + 3]
         rows.append((name, url, country, continent))
     return rows
 
@@ -832,13 +843,13 @@ def render_members_table(member_rows: list[tuple[str, str, str, str]]) -> str:
     lines = [
         "<!-- MEMBERS_TABLE_START -->",
         "",
-        "| # | Member | Country of Origin | Continent |",
-        "| :---: | :--- | :--- | :--- |",
+        "| Member | Country of Origin | Continent |",
+        "| :--- | :--- | :--- |",
     ]
-    for idx, (name, url, country, continent) in enumerate(member_rows, 1):
+    for name, url, country, continent in member_rows:
         safe_name = name.replace("|", "\\|")
         member_cell = f"[{safe_name}]({url})" if url else safe_name
-        lines.append(f"| {idx} | {member_cell} | {country} | {continent} |")
+        lines.append(f"| {member_cell} | {country} | {continent} |")
     lines.extend(["", "<!-- MEMBERS_TABLE_END -->"])
     return "\n".join(lines)
 
