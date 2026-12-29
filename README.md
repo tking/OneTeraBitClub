@@ -4,7 +4,7 @@
 
 This is a list of IXPs that are members of the fancy "1 TeraBit Club". An IXP can only be a member of the "1 TeraBit Club" if a publicly available traffic graph shows a peak traffic of more than 1 Tbps!
 
-The "1 TeraBit Club" currently consists of 88 members.
+The "1 TeraBit Club" currently consists of 89 members.
 
 The selected members of the "1 TeraBit Club" are:
 
@@ -119,8 +119,8 @@ The selected members of the "1 TeraBit Club" are:
 | 2023 | 6 | 0 | +6 | 44 |
 | 2024 | 18 | 0 | +18 | 62 |
 | 2025 | 14 | -1 | +13 | 75 |
-| 2026 | 13 | 0 | +13 | 88 |
-| **Total** | **90** | **-2** | **+88** | **88** |
+| 2026 | 14 | 0 | +14 | 89 |
+| **Total** | **91** | **-2** | **+89** | **89** |
 
 <!-- GROWTH_TABLE_END -->
 
@@ -130,13 +130,13 @@ The selected members of the "1 TeraBit Club" are:
 
 | Continent | Members | Added in 2026 |
 | :--- | :---: | :---: |
-| Europe | 38 | 6 |
+| Europe | 39 | 7 |
 | Asia | 20 | 4 |
 | North America | 18 | 1 |
 | South America | 8 | 2 |
 | Africa | 2 | 0 |
 | Oceania | 2 | 0 |
-| **Total** | **88** | **13** |
+| **Total** | **89** | **14** |
 
 <!-- CONTINENT_TABLE_END -->
 
