@@ -70,36 +70,37 @@ The selected members of the "1 TeraBit Club" are:
 | 56 | [KCIX](https://www.kcix.net/stats.php) | United States | North America |
 | 57 | [LINX LON1](https://portal.linx.net/services/lans-snmp/lon1) | United Kingdom | Europe |
 | 58 | [LINX LON2](https://portal.linx.net/services/lans-snmp/lon2) | United Kingdom | Europe |
-| 59 | [LINX Riyadh](https://portal.linx.net/services/lans-snmp/riy1) | Saudi Arabia | Asia |
-| 60 | [LONAP](https://www.lonap.net/traffic) | United Kingdom | Europe |
-| 61 | [Megaport MegaIX Frankfurt](https://www.megaport.com/solutions/ix-statistics/) | Germany | Europe |
-| 62 | [MICE](http://micelg.usinternet.com/export/graph_2624.html) | United States | North America |
-| 63 | [MIX](https://www.mix-it.net/) | Italy | Europe |
-| 64 | [MSK-IX](https://www.msk-ix.ru/en/traffic/) | Russia | Europe |
-| 65 | [Namex IXP](https://www.namex.it/statistics/) | Italy | Europe |
-| 66 | [NAPAfrica](https://www.napafrica.net/peering-traffic/) | South Africa | Africa |
-| 67 | [Netix.net](https://www.netix.net/graphs) | Bulgaria | Europe |
-| 68 | [NetNod Stockholm](https://www.netnod.se/ix/statistics#region=stockholm) | Sweden | Europe |
-| 69 | [NIX.CZ](https://www.nix.cz/en) | Czechia | Europe |
-| 70 | [NLix](https://www.nl-ix.net/about/about-our-network/eu-stats/) | Netherlands | Europe |
-| 71 | [NYIIX New York](https://www.nyiix.net/locations/nyiix-new-york/nyiix-ny-statistics/) | United States | North America |
-| 72 | [OpenIXP](https://openixp.net/) | Indonesia | Asia |
-| 73 | [peering.cz](https://www.peering.cz/) | Czechia | Europe |
-| 74 | [PIT Chile](https://www.pitchile.cl/wp/graficos-con-indicadores/pit-chile-trafico-total/) | Chile | South America |
-| 75 | [SAIX](https://www.saix.sa/en/services/statistics/) | Saudi Arabia | Asia |
-| 76 | [Serbian Open Exchange](https://www.sox.rs/sr/traffic/) | Serbia | Europe |
-| 77 | [SGIX](https://www.sgix.sg/services/traffic-statistics/) | Singapore | Asia |
-| 78 | [SIX](https://www.seattleix.net/statistics/) | United States | North America |
-| 79 | [SIX.SK](https://www.six.sk/static/traffic-110226.html) | Slovakia | Europe |
-| 80 | [Speed-IX](https://speed-ix.net/statistic/) | Netherlands | Europe |
-| 81 | [SwissIX](https://www.swissix.ch/infrastructure/statistics/) | Switzerland | Europe |
-| 82 | [THINX Warsaw](https://www.atman.pl/en/services/data-connection/thinx-ix/) | Poland | Europe |
-| 83 | [Torix](https://www.torix.ca/traffic-statistics/) | Canada | North America |
-| 84 | [TPIX](http://www.tpix.pl/en/statystyki_en.html) | Poland | Europe |
-| 85 | [True-IX](https://trueix.trueintergateway.com/statistics/ixp) | Thailand | Asia |
-| 86 | [UAE-IX](https://www.uae-ix.net/en/location/traffic-statistics) | United Arab Emirates | Asia |
-| 87 | [VIX](https://www.vix.at/vix_statistics.html) | Austria | Europe |
-| 88 | [1-IX.EU](https://1-ix.eu/) | Poland | Europe |
+| 59 | [LINX Manchester](https://portal.linx.net/services/lans-snmp/man1) | United Kingdom | Europe |
+| 60 | [LINX Riyadh](https://portal.linx.net/services/lans-snmp/riy1) | Saudi Arabia | Asia |
+| 61 | [LONAP](https://www.lonap.net/traffic) | United Kingdom | Europe |
+| 62 | [Megaport MegaIX Frankfurt](https://www.megaport.com/solutions/ix-statistics/) | Germany | Europe |
+| 63 | [MICE](http://micelg.usinternet.com/export/graph_2624.html) | United States | North America |
+| 64 | [MIX](https://www.mix-it.net/) | Italy | Europe |
+| 65 | [MSK-IX](https://www.msk-ix.ru/en/traffic/) | Russia | Europe |
+| 66 | [Namex IXP](https://www.namex.it/statistics/) | Italy | Europe |
+| 67 | [NAPAfrica](https://www.napafrica.net/peering-traffic/) | South Africa | Africa |
+| 68 | [Netix.net](https://www.netix.net/graphs) | Bulgaria | Europe |
+| 69 | [NetNod Stockholm](https://www.netnod.se/ix/statistics#region=stockholm) | Sweden | Europe |
+| 70 | [NIX.CZ](https://www.nix.cz/en) | Czechia | Europe |
+| 71 | [NLix](https://www.nl-ix.net/about/about-our-network/eu-stats/) | Netherlands | Europe |
+| 72 | [NYIIX New York](https://www.nyiix.net/locations/nyiix-new-york/nyiix-ny-statistics/) | United States | North America |
+| 73 | [OpenIXP](https://openixp.net/) | Indonesia | Asia |
+| 74 | [peering.cz](https://www.peering.cz/) | Czechia | Europe |
+| 75 | [PIT Chile](https://www.pitchile.cl/wp/graficos-con-indicadores/pit-chile-trafico-total/) | Chile | South America |
+| 76 | [SAIX](https://www.saix.sa/en/services/statistics/) | Saudi Arabia | Asia |
+| 77 | [Serbian Open Exchange](https://www.sox.rs/sr/traffic/) | Serbia | Europe |
+| 78 | [SGIX](https://www.sgix.sg/services/traffic-statistics/) | Singapore | Asia |
+| 79 | [SIX](https://www.seattleix.net/statistics/) | United States | North America |
+| 80 | [SIX.SK](https://www.six.sk/static/traffic-110226.html) | Slovakia | Europe |
+| 81 | [Speed-IX](https://speed-ix.net/statistic/) | Netherlands | Europe |
+| 82 | [SwissIX](https://www.swissix.ch/infrastructure/statistics/) | Switzerland | Europe |
+| 83 | [THINX Warsaw](https://www.atman.pl/en/services/data-connection/thinx-ix/) | Poland | Europe |
+| 84 | [Torix](https://www.torix.ca/traffic-statistics/) | Canada | North America |
+| 85 | [TPIX](http://www.tpix.pl/en/statystyki_en.html) | Poland | Europe |
+| 86 | [True-IX](https://trueix.trueintergateway.com/statistics/ixp) | Thailand | Asia |
+| 87 | [UAE-IX](https://www.uae-ix.net/en/location/traffic-statistics) | United Arab Emirates | Asia |
+| 88 | [VIX](https://www.vix.at/vix_statistics.html) | Austria | Europe |
+| 89 | [1-IX.EU](https://1-ix.eu/) | Poland | Europe |
 
 <!-- MEMBERS_TABLE_END -->
 
