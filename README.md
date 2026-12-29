@@ -4,7 +4,7 @@
 
 This is a list of IXPs that are members of the fancy "1 TeraBit Club". An IXP can only be a member of the "1 TeraBit Club" if a publicly available traffic graph shows a peak traffic of more than 1 Tbps!
 
-The "1 TeraBit Club" currently consists of 87 members.
+The "1 TeraBit Club" currently consists of 88 members.
 
 The selected members of the "1 TeraBit Club" are:
 
@@ -70,35 +70,36 @@ The selected members of the "1 TeraBit Club" are:
 | 56 | [KCIX](https://www.kcix.net/stats.php) | United States | North America |
 | 57 | [LINX LON1](https://portal.linx.net/services/lans-snmp/lon1) | United Kingdom | Europe |
 | 58 | [LINX LON2](https://portal.linx.net/services/lans-snmp/lon2) | United Kingdom | Europe |
-| 59 | [LONAP](https://www.lonap.net/traffic) | United Kingdom | Europe |
-| 60 | [Megaport MegaIX Frankfurt](https://www.megaport.com/solutions/ix-statistics/) | Germany | Europe |
-| 61 | [MICE](http://micelg.usinternet.com/export/graph_2624.html) | United States | North America |
-| 62 | [MIX](https://www.mix-it.net/) | Italy | Europe |
-| 63 | [MSK-IX](https://www.msk-ix.ru/en/traffic/) | Russia | Europe |
-| 64 | [Namex IXP](https://www.namex.it/statistics/) | Italy | Europe |
-| 65 | [NAPAfrica](https://www.napafrica.net/peering-traffic/) | South Africa | Africa |
-| 66 | [Netix.net](https://www.netix.net/graphs) | Bulgaria | Europe |
-| 67 | [NetNod Stockholm](https://www.netnod.se/ix/statistics#region=stockholm) | Sweden | Europe |
-| 68 | [NIX.CZ](https://www.nix.cz/en) | Czechia | Europe |
-| 69 | [NLix](https://www.nl-ix.net/about/about-our-network/eu-stats/) | Netherlands | Europe |
-| 70 | [NYIIX New York](https://www.nyiix.net/locations/nyiix-new-york/nyiix-ny-statistics/) | United States | North America |
-| 71 | [OpenIXP](https://openixp.net/) | Indonesia | Asia |
-| 72 | [peering.cz](https://www.peering.cz/) | Czechia | Europe |
-| 73 | [PIT Chile](https://www.pitchile.cl/wp/graficos-con-indicadores/pit-chile-trafico-total/) | Chile | South America |
-| 74 | [SAIX](https://www.saix.sa/en/services/statistics/) | Saudi Arabia | Asia |
-| 75 | [Serbian Open Exchange](https://www.sox.rs/sr/traffic/) | Serbia | Europe |
-| 76 | [SGIX](https://www.sgix.sg/services/traffic-statistics/) | Singapore | Asia |
-| 77 | [SIX](https://www.seattleix.net/statistics/) | United States | North America |
-| 78 | [SIX.SK](https://www.six.sk/static/traffic-110226.html) | Slovakia | Europe |
-| 79 | [Speed-IX](https://speed-ix.net/statistic/) | Netherlands | Europe |
-| 80 | [SwissIX](https://www.swissix.ch/infrastructure/statistics/) | Switzerland | Europe |
-| 81 | [THINX Warsaw](https://www.atman.pl/en/services/data-connection/thinx-ix/) | Poland | Europe |
-| 82 | [Torix](https://www.torix.ca/traffic-statistics/) | Canada | North America |
-| 83 | [TPIX](http://www.tpix.pl/en/statystyki_en.html) | Poland | Europe |
-| 84 | [True-IX](https://trueix.trueintergateway.com/statistics/ixp) | Thailand | Asia |
-| 85 | [UAE-IX](https://www.uae-ix.net/en/location/traffic-statistics) | United Arab Emirates | Asia |
-| 86 | [VIX](https://www.vix.at/vix_statistics.html) | Austria | Europe |
-| 87 | [1-IX.EU](https://1-ix.eu/) | Poland | Europe |
+| 59 | [LINX Riyadh](https://portal.linx.net/services/lans-snmp/riy1) | Saudi Arabia | Asia |
+| 60 | [LONAP](https://www.lonap.net/traffic) | United Kingdom | Europe |
+| 61 | [Megaport MegaIX Frankfurt](https://www.megaport.com/solutions/ix-statistics/) | Germany | Europe |
+| 62 | [MICE](http://micelg.usinternet.com/export/graph_2624.html) | United States | North America |
+| 63 | [MIX](https://www.mix-it.net/) | Italy | Europe |
+| 64 | [MSK-IX](https://www.msk-ix.ru/en/traffic/) | Russia | Europe |
+| 65 | [Namex IXP](https://www.namex.it/statistics/) | Italy | Europe |
+| 66 | [NAPAfrica](https://www.napafrica.net/peering-traffic/) | South Africa | Africa |
+| 67 | [Netix.net](https://www.netix.net/graphs) | Bulgaria | Europe |
+| 68 | [NetNod Stockholm](https://www.netnod.se/ix/statistics#region=stockholm) | Sweden | Europe |
+| 69 | [NIX.CZ](https://www.nix.cz/en) | Czechia | Europe |
+| 70 | [NLix](https://www.nl-ix.net/about/about-our-network/eu-stats/) | Netherlands | Europe |
+| 71 | [NYIIX New York](https://www.nyiix.net/locations/nyiix-new-york/nyiix-ny-statistics/) | United States | North America |
+| 72 | [OpenIXP](https://openixp.net/) | Indonesia | Asia |
+| 73 | [peering.cz](https://www.peering.cz/) | Czechia | Europe |
+| 74 | [PIT Chile](https://www.pitchile.cl/wp/graficos-con-indicadores/pit-chile-trafico-total/) | Chile | South America |
+| 75 | [SAIX](https://www.saix.sa/en/services/statistics/) | Saudi Arabia | Asia |
+| 76 | [Serbian Open Exchange](https://www.sox.rs/sr/traffic/) | Serbia | Europe |
+| 77 | [SGIX](https://www.sgix.sg/services/traffic-statistics/) | Singapore | Asia |
+| 78 | [SIX](https://www.seattleix.net/statistics/) | United States | North America |
+| 79 | [SIX.SK](https://www.six.sk/static/traffic-110226.html) | Slovakia | Europe |
+| 80 | [Speed-IX](https://speed-ix.net/statistic/) | Netherlands | Europe |
+| 81 | [SwissIX](https://www.swissix.ch/infrastructure/statistics/) | Switzerland | Europe |
+| 82 | [THINX Warsaw](https://www.atman.pl/en/services/data-connection/thinx-ix/) | Poland | Europe |
+| 83 | [Torix](https://www.torix.ca/traffic-statistics/) | Canada | North America |
+| 84 | [TPIX](http://www.tpix.pl/en/statystyki_en.html) | Poland | Europe |
+| 85 | [True-IX](https://trueix.trueintergateway.com/statistics/ixp) | Thailand | Asia |
+| 86 | [UAE-IX](https://www.uae-ix.net/en/location/traffic-statistics) | United Arab Emirates | Asia |
+| 87 | [VIX](https://www.vix.at/vix_statistics.html) | Austria | Europe |
+| 88 | [1-IX.EU](https://1-ix.eu/) | Poland | Europe |
 
 <!-- MEMBERS_TABLE_END -->
 
@@ -117,8 +118,8 @@ The selected members of the "1 TeraBit Club" are:
 | 2023 | 6 | 0 | +6 | 44 |
 | 2024 | 18 | 0 | +18 | 62 |
 | 2025 | 14 | -1 | +13 | 75 |
-| 2026 | 12 | 0 | +12 | 87 |
-| **Total** | **89** | **-2** | **+87** | **87** |
+| 2026 | 13 | 0 | +13 | 88 |
+| **Total** | **90** | **-2** | **+88** | **88** |
 
 <!-- GROWTH_TABLE_END -->
 
@@ -129,12 +130,12 @@ The selected members of the "1 TeraBit Club" are:
 | Continent | Members | Added in 2026 |
 | :--- | :---: | :---: |
 | Europe | 38 | 6 |
-| Asia | 19 | 3 |
+| Asia | 20 | 4 |
 | North America | 18 | 1 |
 | South America | 8 | 2 |
 | Africa | 2 | 0 |
 | Oceania | 2 | 0 |
-| **Total** | **87** | **12** |
+| **Total** | **88** | **13** |
 
 <!-- CONTINENT_TABLE_END -->
 
