@@ -1,4 +1,8 @@
 {
+  "Bulgarian Internet eXchange (BIX.bg)": {
+    "operator": "DE-CIX",
+    "note": "operated by DE-CIX"
+  },
   "CIX-ATL": {
     "operator": "Community IX"
   },
@@ -8,6 +12,10 @@
   "LINX Riyadh": {
     "operator": "LINX",
     "note": "with center3"
+  },
+  "SwissIX": {
+    "operator": "DE-CIX",
+    "note": "operated by DE-CIX"
   },
   "UAE-IX": {
     "operator": "DE-CIX",
