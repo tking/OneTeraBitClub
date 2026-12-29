@@ -140,6 +140,25 @@ The selected members of the "1 TeraBit Club" are:
 
 <!-- CONTINENT_TABLE_END -->
 
+### Multi-IXP Operators
+
+Organisations operating two or more 1 Terabit IXPs:
+
+<!-- OPERATOR_TABLE_START -->
+
+| Rank | Organisation | Count | IXPs |
+| :---: | :--- | :---: | :--- |
+| 1 | **Equinix** | 12 | Equinix Chicago, Equinix Dallas, Equinix Hong Kong, Equinix Miami, Equinix New York, Equinix San Jose, Equinix Sao Paulo, Equinix Singapore, Equinix Sydney, Equinix Tokyo, Equinix Warsaw, Equinix Washington DC |
+| 2 | **DE-CIX** | 7 | DE-CIX Chicago, DE-CIX Dallas, DE-CIX Frankfurt, DE-CIX Madrid, DE-CIX Mumbai, DE-CIX New York, UAE-IX *(powered by DE-CIX)* |
+| 3 | **NIC.br (IX.br)** | 5 | IX.br Brasília, IX.br Fortalzea, IX.br Rio de Janeiro, IX.br São Paulo, IX.br Porto Alegre |
+| 4 | **LINX** | 4 | LINX LON1, LINX LON2, LINX Manchester, LINX Riyadh *(with center3)* |
+| 5 | **BBIX (SoftBank)** | 3 | BBIX Tokyo, BBIX Osaka, BBIX Singapore |
+| 6 | **Community IX** | 2 | CIX-ATL, FL-IX |
+| 6 | **EPIX (e-Południe)** | 2 | EPIX.Katowice, EPIX.Warsaw |
+| 6 | **INTERNET MULTIFEED (JPNAP)** | 2 | JPNAP Osaka, JPNAP Tokyo |
+
+<!-- OPERATOR_TABLE_END -->
+
 Please create a Pull Request if you find a missing member of the "1 TeraBit Club"!
 
 The picture is taken from NAPAfrica. Thanks for creating it! :-)

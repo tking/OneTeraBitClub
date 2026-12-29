@@ -29,6 +29,48 @@ MEMBERS_TABLE_RE = re.compile(
     r"<!-- MEMBERS_TABLE_START -->.*?<!-- MEMBERS_TABLE_END -->",
     re.DOTALL,
 )
+OPERATOR_TABLE_RE = re.compile(
+    r"<!-- OPERATOR_TABLE_START -->.*?<!-- OPERATOR_TABLE_END -->",
+    re.DOTALL,
+)
+
+OPERATOR_PREFIXES: list[tuple[str, str]] = [
+    ("equinix ", "Equinix"),
+    ("de-cix ", "DE-CIX"),
+    ("ix.br ", "NIC.br (IX.br)"),
+    ("linx ", "LINX"),
+    ("bbix ", "BBIX (SoftBank)"),
+    ("epix.", "EPIX (e-Południe)"),
+    ("epix ", "EPIX (e-Południe)"),
+    ("jpnap ", "INTERNET MULTIFEED (JPNAP)"),
+    ("ams-ix ", "AMS-IX"),
+    ("france-ix ", "France-IX"),
+    ("megaport ", "Megaport"),
+    ("netnod ", "Netnod"),
+    ("nyiix ", "Telehouse (NYIIX)"),
+    ("edgeix ", "EdgeIX"),
+    ("jpix ", "JPIX"),
+    ("cix-", "Community IX"),
+]
+
+OPERATOR_DOMAINS: list[tuple[str, str]] = [
+    ("equinix.com", "Equinix"),
+    ("de-cix.net", "DE-CIX"),
+    ("de-cix.in", "DE-CIX"),
+    ("ix.br", "NIC.br (IX.br)"),
+    ("linx.net", "LINX"),
+    ("bbix.net", "BBIX (SoftBank)"),
+    ("communityix.org", "Community IX"),
+    ("epix.net.pl", "EPIX (e-Południe)"),
+    ("jpnap.net", "INTERNET MULTIFEED (JPNAP)"),
+    ("ams-ix.net", "AMS-IX"),
+    ("franceix.net", "France-IX"),
+    ("megaport.com", "Megaport"),
+    ("netnod.se", "Netnod"),
+    ("nyiix.net", "Telehouse (NYIIX)"),
+    ("edgeix.net", "EdgeIX"),
+    ("jpix.ad.jp", "JPIX"),
+]
 
 # Common city -> (Country, Continent) for multi-location IXP names (e.g. "DE-CIX <City>", "Equinix <City>")
 CITY_GEO: dict[str, tuple[str, str]] = {
@@ -716,6 +758,75 @@ def render_continent_table(
     return "\n".join(lines)
 
 
+def resolve_member_operator(
+    name: str,
+    url: str,
+    overrides: dict[str, dict[str, str]],
+) -> tuple[str, str | None]:
+    """Return (organisation_name, optional_note) for an IXP."""
+    entry = overrides.get(name.lower())
+    if entry and entry.get("operator"):
+        return entry["operator"], entry.get("note")
+
+    lower_name = name.lower()
+    for prefix, op in OPERATOR_PREFIXES:
+        if lower_name.startswith(prefix):
+            return op, None
+
+    if url:
+        host = (urllib.parse.urlparse(url).hostname or "").lower()
+        for domain, op in OPERATOR_DOMAINS:
+            if host == domain or host.endswith(f".{domain}"):
+                return op, None
+
+    return name, None
+
+
+def render_operator_table(
+    member_rows: list[tuple[str, str, str, str]],
+    operator_path: Path,
+) -> str:
+    """Render the multi-IXP operators Markdown table (organisations running >= 2 IXPs)."""
+    overrides: dict[str, dict[str, str]] = {}
+    if operator_path.exists():
+        raw = json.loads(operator_path.read_text(encoding="utf-8"))
+        for k, v in raw.items():
+            overrides[k.lower()] = v
+
+    grouped: dict[str, list[str]] = defaultdict(list)
+    for name, url, _country, _continent in member_rows:
+        op, note = resolve_member_operator(name, url, overrides)
+        label = f"{name} *({note})*" if note else name
+        grouped[op].append(label)
+
+    multi = [
+        (op, ixps)
+        for op, ixps in grouped.items()
+        if len(ixps) >= 2
+    ]
+    multi.sort(key=lambda item: (-len(item[1]), item[0].lower()))
+
+    lines = [
+        "<!-- OPERATOR_TABLE_START -->",
+        "",
+        "| Rank | Organisation | Count | IXPs |",
+        "| :---: | :--- | :---: | :--- |",
+    ]
+    prev_count: int | None = None
+    rank = 0
+    for idx, (op, ixps) in enumerate(multi, 1):
+        cnt = len(ixps)
+        if cnt != prev_count:
+            rank = idx
+            prev_count = cnt
+        safe_op = op.replace("|", "\\|")
+        safe_ixps = ", ".join(x.replace("|", "\\|") for x in ixps)
+        lines.append(f"| {rank} | **{safe_op}** | {cnt} | {safe_ixps} |")
+
+    lines.extend(["", "<!-- OPERATOR_TABLE_END -->"])
+    return "\n".join(lines)
+
+
 def render_members_table(member_rows: list[tuple[str, str, str, str]]) -> str:
     """Render the unified members Markdown table with links, country, and continent."""
     lines = [
@@ -737,12 +848,13 @@ def update_readme(
     count: int,
     table_block: str,
     continent_block: str | None,
+    operator_block: str | None,
     members_block: str | None,
     update_count: bool,
     update_table: bool,
     update_geo: bool,
 ) -> bool:
-    """Update member count, yearly growth table, and geography tables in README.md."""
+    """Update member count, yearly growth table, and geography/operator tables in README.md."""
     text = readme_path.read_text(encoding="utf-8")
     new_text = text
     if update_count:
@@ -759,6 +871,8 @@ def update_readme(
             new_text = CONTINENT_TABLE_RE.sub(lambda _m: continent_block, new_text, count=1)
         else:
             raise RuntimeError("CONTINENT_TABLE markers not found in README.md")
+        if operator_block is not None and OPERATOR_TABLE_RE.search(new_text):
+            new_text = OPERATOR_TABLE_RE.sub(lambda _m: operator_block, new_text, count=1)
         if MEMBERS_TABLE_RE.search(new_text):
             new_text = MEMBERS_TABLE_RE.sub(lambda _m: members_block, new_text, count=1)
             # Absorb any bulleted member entries that were added outside the table.
@@ -792,10 +906,12 @@ def main() -> None:
         readme_text = readme_path.read_text(encoding="utf-8")
         table_block = render_yearly_table(records)
         continent_block = None
+        operator_block = None
         members_block = None
         if args.update_geo:
             members = parse_members(readme_text)
             geo_path = repo / ".github" / "scripts" / "member_geography.json"
+            op_path = repo / ".github" / "scripts" / "member_operators.json"
             member_rows = build_member_geography(members, geo_path, readme_text)
             target_year = records[-1]["year"]
             continent_block = render_continent_table(
@@ -804,6 +920,7 @@ def main() -> None:
                 added_by_year.get(target_year, []),
                 geo_path,
             )
+            operator_block = render_operator_table(member_rows, op_path)
             members_block = render_members_table(member_rows)
 
         update_readme(
@@ -811,6 +928,7 @@ def main() -> None:
             current_count,
             table_block,
             continent_block,
+            operator_block,
             members_block,
             update_count=args.update_count,
             update_table=args.update_table,

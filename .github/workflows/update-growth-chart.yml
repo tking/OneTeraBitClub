@@ -8,6 +8,7 @@ on:
       - README.md
       - .github/scripts/update_growth_chart.py
       - .github/scripts/member_geography.json
+      - .github/scripts/member_operators.json
       - .github/workflows/update-growth-chart.yml
   workflow_dispatch:
 

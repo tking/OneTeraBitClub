@@ -1,0 +1,16 @@
+{
+  "CIX-ATL": {
+    "operator": "Community IX"
+  },
+  "FL-IX": {
+    "operator": "Community IX"
+  },
+  "LINX Riyadh": {
+    "operator": "LINX",
+    "note": "with center3"
+  },
+  "UAE-IX": {
+    "operator": "DE-CIX",
+    "note": "powered by DE-CIX"
+  }
+}
