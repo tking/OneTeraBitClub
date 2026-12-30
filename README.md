@@ -16,11 +16,13 @@ The selected members of the "1 TeraBit Club" are:
 | [BBIX Tokyo](https://www.bbix.net/en/service/ix/traffic-graph/) | Japan | Asia |
 | [BBIX Osaka](https://www.bbix.net/en/service/ix/traffic-graph/) | Japan | Asia |
 | [BBIX Singapore](https://www.bbix.net/en/service/ix/traffic-graph/) | Singapore | Asia |
+| [BBIX Hong Kong](https://www.bbix.net/en/service/ix/traffic-graph/) | Hong Kong | Asia |
 | [BCIX](https://www.bcix.de/en/traffic) | Germany | Europe |
 | [Budapest Internet Exchange (BIX)](https://www.bix.hu/en/index.php?p=graph) | Hungary | Europe |
 | [Bulgarian Internet eXchange (BIX.bg)](https://www.bix.bg/en/technical_information/traffic_statistics.html) | Bulgaria | Europe |
 | [CABASE](https://ixp.cabase.org.ar/estadisticas.html) | Argentina | South America |
 | [CIX-ATL](https://www.communityix.org/cix-atl-networks-traffic/) | United States | North America |
+| [CIX-NoVA](https://nova.communityix.org/statistics/ixp) | United States | North America |
 | [DE-CIX Chicago](https://www.de-cix.net/en/locations/chicago/statistics) | United States | North America |
 | [DE-CIX Dallas](https://www.de-cix.net/en/locations/dallas/statistics) | United States | North America |
 | [DE-CIX Frankfurt](https://de-cix.net/en/locations/frankfurt/statistics) | Germany | Europe |
@@ -63,7 +65,9 @@ The selected members of the "1 TeraBit Club" are:
 | [IX.br Rio de Janeiro](https://ix.br/trafego/agregado/rj) | Brazil | South America |
 | [IX.br São Paulo](https://ix.br/trafego/agregado/sp) | Brazil | South America |
 | [IX.br Porto Alegre](https://ix.br/trafego/agregado/rs) | Brazil | South America |
+| [JINX](https://portal.inx.net.za/statistics/infrastructure/4) | South Africa | Africa |
 | [JKT-IX](https://ixpmanager.jktix.com/statistics/ixp) | Indonesia | Asia |
+| [JPIX Osaka](https://www.jpix.ad.jp/en/technical_traffic.php) | Japan | Asia |
 | [JPIX Tokyo](https://www.jpix.ad.jp/en/technical_traffic.php) | Japan | Asia |
 | [JPNAP Osaka](https://www.jpnap.net/en/ix/traffic.html#jpnap-osaka-traffic) | Japan | Asia |
 | [JPNAP Tokyo](https://www.jpnap.net/en/ix/traffic.html#jpnap-tokyo-traffic) | Japan | Asia |
@@ -81,6 +85,7 @@ The selected members of the "1 TeraBit Club" are:
 | [NAPAfrica](https://www.napafrica.net/peering-traffic/) | South Africa | Africa |
 | [Netix.net](https://www.netix.net/graphs) | Bulgaria | Europe |
 | [NetNod Stockholm](https://www.netnod.se/ix/statistics#region=stockholm) | Sweden | Europe |
+| [nine](https://stats.nine-ix.net/) | France | Europe |
 | [NIX.CZ](https://www.nix.cz/en) | Czechia | Europe |
 | [NLix](https://www.nl-ix.net/about/about-our-network/eu-stats/) | Netherlands | Europe |
 | [NYIIX New York](https://www.nyiix.net/locations/nyiix-new-york/nyiix-ny-statistics/) | United States | North America |
@@ -90,6 +95,7 @@ The selected members of the "1 TeraBit Club" are:
 | [SAIX](https://www.saix.sa/en/services/statistics/) | Saudi Arabia | Asia |
 | [Serbian Open Exchange](https://www.sox.rs/sr/traffic/) | Serbia | Europe |
 | [SGIX](https://www.sgix.sg/services/traffic-statistics/) | Singapore | Asia |
+| [SHIXP](https://www.shixp.cn/switch/flowOverview) | China | Asia |
 | [SIX](https://www.seattleix.net/statistics/) | United States | North America |
 | [SIX.SK](https://www.six.sk/static/traffic-110226.html) | Slovakia | Europe |
 | [Speed-IX](https://speed-ix.net/statistic/) | Netherlands | Europe |
