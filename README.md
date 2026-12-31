@@ -82,7 +82,8 @@ The selected members of the "1 TeraBit Club" are:
 | [MIX](https://www.mix-it.net/) | Italy | Europe |
 | [MSK-IX](https://www.msk-ix.ru/en/traffic/) | Russia | Europe |
 | [Namex IXP](https://www.namex.it/statistics/) | Italy | Europe |
-| [NAPAfrica](https://www.napafrica.net/peering-traffic/) | South Africa | Africa |
+| [NAPAfrica Cape Town](https://www.napafrica.net/peering-traffic/) | South Africa | Africa |
+| [NAPAfrica Johannesburg](https://www.napafrica.net/peering-traffic/) | South Africa | Africa |
 | [Netix.net](https://www.netix.net/graphs) | Bulgaria | Europe |
 | [NetNod Stockholm](https://www.netnod.se/ix/statistics#region=stockholm) | Sweden | Europe |
 | [nine](https://stats.nine-ix.net/) | France | Europe |

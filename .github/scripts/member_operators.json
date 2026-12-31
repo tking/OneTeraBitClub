@@ -13,6 +13,12 @@
     "operator": "LINX",
     "note": "with center3"
   },
+  "NAPAfrica Cape Town": {
+    "operator": "NAPAfrica (Teraco)"
+  },
+  "NAPAfrica Johannesburg": {
+    "operator": "NAPAfrica (Teraco)"
+  },
   "SwissIX": {
     "operator": "DE-CIX",
     "note": "operated by DE-CIX"
