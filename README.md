@@ -4,7 +4,7 @@
 
 This is a list of IXPs that are members of the fancy "1 TeraBit Club". An IXP can only be a member of the "1 TeraBit Club" if a publicly available traffic graph shows a peak traffic of more than 1 Tbps!
 
-The "1 TeraBit Club" currently consists of 89 members.
+The "1 TeraBit Club" currently consists of 95 members.
 
 The selected members of the "1 TeraBit Club" are:
 
@@ -16,11 +16,13 @@ The selected members of the "1 TeraBit Club" are:
 | [BBIX Tokyo](https://www.bbix.net/en/service/ix/traffic-graph/) | Japan | Asia |
 | [BBIX Osaka](https://www.bbix.net/en/service/ix/traffic-graph/) | Japan | Asia |
 | [BBIX Singapore](https://www.bbix.net/en/service/ix/traffic-graph/) | Singapore | Asia |
+| [BBIX Hong Kong](https://www.bbix.net/en/service/ix/traffic-graph/) | Hong Kong | Asia |
 | [BCIX](https://www.bcix.de/en/traffic) | Germany | Europe |
 | [Budapest Internet Exchange (BIX)](https://www.bix.hu/en/index.php?p=graph) | Hungary | Europe |
 | [Bulgarian Internet eXchange (BIX.bg)](https://www.bix.bg/en/technical_information/traffic_statistics.html) | Bulgaria | Europe |
 | [CABASE](https://ixp.cabase.org.ar/estadisticas.html) | Argentina | South America |
 | [CIX-ATL](https://www.communityix.org/cix-atl-networks-traffic/) | United States | North America |
+| [CIX-NoVA](https://nova.communityix.org/statistics/ixp) | United States | North America |
 | [DE-CIX Chicago](https://www.de-cix.net/en/locations/chicago/statistics) | United States | North America |
 | [DE-CIX Dallas](https://www.de-cix.net/en/locations/dallas/statistics) | United States | North America |
 | [DE-CIX Frankfurt](https://de-cix.net/en/locations/frankfurt/statistics) | Germany | Europe |
@@ -63,7 +65,9 @@ The selected members of the "1 TeraBit Club" are:
 | [IX.br Rio de Janeiro](https://ix.br/trafego/agregado/rj) | Brazil | South America |
 | [IX.br São Paulo](https://ix.br/trafego/agregado/sp) | Brazil | South America |
 | [IX.br Porto Alegre](https://ix.br/trafego/agregado/rs) | Brazil | South America |
+| [JINX](https://portal.inx.net.za/statistics/infrastructure/4) | South Africa | Africa |
 | [JKT-IX](https://ixpmanager.jktix.com/statistics/ixp) | Indonesia | Asia |
+| [JPIX Osaka](https://www.jpix.ad.jp/en/technical_traffic.php) | Japan | Asia |
 | [JPIX Tokyo](https://www.jpix.ad.jp/en/technical_traffic.php) | Japan | Asia |
 | [JPNAP Osaka](https://www.jpnap.net/en/ix/traffic.html#jpnap-osaka-traffic) | Japan | Asia |
 | [JPNAP Tokyo](https://www.jpnap.net/en/ix/traffic.html#jpnap-tokyo-traffic) | Japan | Asia |
@@ -81,6 +85,7 @@ The selected members of the "1 TeraBit Club" are:
 | [NAPAfrica](https://www.napafrica.net/peering-traffic/) | South Africa | Africa |
 | [Netix.net](https://www.netix.net/graphs) | Bulgaria | Europe |
 | [NetNod Stockholm](https://www.netnod.se/ix/statistics#region=stockholm) | Sweden | Europe |
+| [nine](https://stats.nine-ix.net/) | France | Europe |
 | [NIX.CZ](https://www.nix.cz/en) | Czechia | Europe |
 | [NLix](https://www.nl-ix.net/about/about-our-network/eu-stats/) | Netherlands | Europe |
 | [NYIIX New York](https://www.nyiix.net/locations/nyiix-new-york/nyiix-ny-statistics/) | United States | North America |
@@ -90,6 +95,7 @@ The selected members of the "1 TeraBit Club" are:
 | [SAIX](https://www.saix.sa/en/services/statistics/) | Saudi Arabia | Asia |
 | [Serbian Open Exchange](https://www.sox.rs/sr/traffic/) | Serbia | Europe |
 | [SGIX](https://www.sgix.sg/services/traffic-statistics/) | Singapore | Asia |
+| [SHIXP](https://www.shixp.cn/switch/flowOverview) | China | Asia |
 | [SIX](https://www.seattleix.net/statistics/) | United States | North America |
 | [SIX.SK](https://www.six.sk/static/traffic-110226.html) | Slovakia | Europe |
 | [Speed-IX](https://speed-ix.net/statistic/) | Netherlands | Europe |
@@ -119,8 +125,8 @@ The selected members of the "1 TeraBit Club" are:
 | 2023 | 6 | 0 | +6 | 44 |
 | 2024 | 18 | 0 | +18 | 62 |
 | 2025 | 14 | -1 | +13 | 75 |
-| 2026 | 14 | 0 | +14 | 89 |
-| **Total** | **91** | **-2** | **+89** | **89** |
+| 2026 | 20 | 0 | +20 | 95 |
+| **Total** | **97** | **-2** | **+95** | **95** |
 
 <!-- GROWTH_TABLE_END -->
 
@@ -130,13 +136,13 @@ The selected members of the "1 TeraBit Club" are:
 
 | Continent | Members | Added in 2026 |
 | :--- | :---: | :---: |
-| Europe | 39 | 7 |
-| Asia | 20 | 4 |
-| North America | 18 | 1 |
+| Europe | 40 | 8 |
+| Asia | 23 | 7 |
+| North America | 19 | 2 |
 | South America | 8 | 2 |
-| Africa | 2 | 0 |
+| Africa | 3 | 1 |
 | Oceania | 2 | 0 |
-| **Total** | **89** | **14** |
+| **Total** | **95** | **20** |
 
 <!-- CONTINENT_TABLE_END -->
 
@@ -151,11 +157,12 @@ Organisations operating two or more 1 Terabit IXPs:
 | 1 | **Equinix** | 12 | Equinix Chicago, Equinix Dallas, Equinix Hong Kong, Equinix Miami, Equinix New York, Equinix San Jose, Equinix Sao Paulo, Equinix Singapore, Equinix Sydney, Equinix Tokyo, Equinix Warsaw, Equinix Washington DC |
 | 2 | **DE-CIX** | 9 | Bulgarian Internet eXchange (BIX.bg) *(operated by DE-CIX)*, DE-CIX Chicago, DE-CIX Dallas, DE-CIX Frankfurt, DE-CIX Madrid, DE-CIX Mumbai, DE-CIX New York, SwissIX *(operated by DE-CIX)*, UAE-IX *(powered by DE-CIX)* |
 | 3 | **NIC.br (IX.br)** | 5 | IX.br Brasília, IX.br Fortalzea, IX.br Rio de Janeiro, IX.br São Paulo, IX.br Porto Alegre |
+| 4 | **BBIX (SoftBank)** | 4 | BBIX Tokyo, BBIX Osaka, BBIX Singapore, BBIX Hong Kong |
 | 4 | **LINX** | 4 | LINX LON1, LINX LON2, LINX Manchester, LINX Riyadh *(with center3)* |
-| 5 | **BBIX (SoftBank)** | 3 | BBIX Tokyo, BBIX Osaka, BBIX Singapore |
-| 6 | **Community IX** | 2 | CIX-ATL, FL-IX |
-| 6 | **EPIX (e-Południe)** | 2 | EPIX.Katowice, EPIX.Warsaw |
-| 6 | **INTERNET MULTIFEED (JPNAP)** | 2 | JPNAP Osaka, JPNAP Tokyo |
+| 6 | **Community IX** | 3 | CIX-ATL, CIX-NoVA, FL-IX |
+| 7 | **EPIX (e-Południe)** | 2 | EPIX.Katowice, EPIX.Warsaw |
+| 7 | **INTERNET MULTIFEED (JPNAP)** | 2 | JPNAP Osaka, JPNAP Tokyo |
+| 7 | **JPIX** | 2 | JPIX Osaka, JPIX Tokyo |
 
 <!-- OPERATOR_TABLE_END -->
 

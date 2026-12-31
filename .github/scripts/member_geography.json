@@ -7,6 +7,10 @@
     "country": "Netherlands",
     "continent": "Europe"
   },
+  "BBIX Hong Kong": {
+    "country": "Hong Kong",
+    "continent": "Asia"
+  },
   "BBIX Osaka": {
     "country": "Japan",
     "continent": "Asia"
@@ -36,6 +40,10 @@
     "continent": "South America"
   },
   "CIX-ATL": {
+    "country": "United States",
+    "continent": "North America"
+  },
+  "CIX-NoVA": {
     "country": "United States",
     "continent": "North America"
   },
@@ -207,8 +215,16 @@
     "country": "Brazil",
     "continent": "South America"
   },
+  "JINX": {
+    "country": "South Africa",
+    "continent": "Africa"
+  },
   "JKT-IX": {
     "country": "Indonesia",
+    "continent": "Asia"
+  },
+  "JPIX Osaka": {
+    "country": "Japan",
     "continent": "Asia"
   },
   "JPIX Tokyo": {
@@ -279,6 +295,10 @@
     "country": "Sweden",
     "continent": "Europe"
   },
+  "nine": {
+    "country": "France",
+    "continent": "Europe"
+  },
   "NIX.CZ": {
     "country": "Czechia",
     "continent": "Europe"
@@ -313,6 +333,10 @@
   },
   "SGIX": {
     "country": "Singapore",
+    "continent": "Asia"
+  },
+  "SHIXP": {
+    "country": "China",
     "continent": "Asia"
   },
   "SIX": {
