@@ -4,7 +4,7 @@
 </style>
 <rect x="0.5" y="0.5" width="819" height="319" rx="8" fill="#0d1117" stroke="#30363d"/>
 <text x="20" y="28" font-size="15" font-weight="600" fill="#e6edf3">OneTeraBitClub Monthly Growth</text>
-<text x="800" y="28" text-anchor="end" font-size="12" fill="#8b949e">95 members · +97 added · -2 removed</text>
+<text x="800" y="28" text-anchor="end" font-size="12" fill="#8b949e">96 members · +98 added · -2 removed</text>
 <line x1="50" y1="274.0" x2="770" y2="274.0" stroke="#30363d" stroke-width="1"/>
 <text x="42" y="278.0" text-anchor="end" font-size="12" fill="#8b949e">0</text>
 <line x1="50" y1="221.5" x2="770" y2="221.5" stroke="#30363d" stroke-width="1" stroke-dasharray="3,3"/>
@@ -53,9 +53,9 @@
 <rect x="663.5" y="268.1" width="9.0" height="5.9" rx="1.5" fill="#3fb950" fill-opacity="0.9"/>
 <rect x="711.5" y="250.4" width="9.0" height="23.6" rx="1.5" fill="#3fb950" fill-opacity="0.9"/>
 <text x="716.0" y="246.4" text-anchor="middle" font-size="11" font-weight="600" fill="#e6edf3">+4</text>
-<rect x="759.5" y="221.0" width="9.0" height="53.0" rx="1.5" fill="#3fb950" fill-opacity="0.9"/>
-<text x="764.0" y="217.0" text-anchor="middle" font-size="11" font-weight="600" fill="#e6edf3">+9</text>
-<path d="M56.0,205.4 L68.0,205.4 L80.0,205.4 L92.0,205.4 L104.0,203.3 L116.0,203.3 L128.0,203.3 L140.0,203.3 L152.0,201.3 L164.0,201.3 L176.0,201.3 L188.0,197.3 L200.0,197.3 L212.0,195.3 L224.0,193.2 L236.0,193.2 L248.0,193.2 L260.0,193.2 L272.0,193.2 L284.0,191.2 L296.0,191.2 L308.0,191.2 L320.0,185.2 L332.0,185.2 L344.0,179.1 L356.0,179.1 L368.0,179.1 L380.0,179.1 L392.0,179.1 L404.0,179.1 L416.0,179.1 L428.0,148.8 L440.0,148.8 L452.0,148.8 L464.0,148.8 L476.0,148.8 L488.0,140.7 L500.0,140.7 L512.0,138.7 L524.0,138.7 L536.0,138.7 L548.0,138.7 L560.0,138.7 L572.0,134.7 L584.0,126.6 L596.0,126.6 L608.0,122.6 L620.0,122.6 L632.0,122.6 L644.0,110.5 L656.0,110.5 L668.0,108.4 L680.0,108.4 L692.0,108.4 L704.0,108.4 L716.0,100.4 L728.0,100.4 L740.0,100.4 L752.0,100.4 L764.0,82.2" fill="none" stroke="#58a6ff" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="759.5" y="215.1" width="9.0" height="58.9" rx="1.5" fill="#3fb950" fill-opacity="0.9"/>
+<text x="764.0" y="211.1" text-anchor="middle" font-size="11" font-weight="600" fill="#e6edf3">+10</text>
+<path d="M56.0,205.4 L68.0,205.4 L80.0,205.4 L92.0,205.4 L104.0,203.3 L116.0,203.3 L128.0,203.3 L140.0,203.3 L152.0,201.3 L164.0,201.3 L176.0,201.3 L188.0,197.3 L200.0,197.3 L212.0,195.3 L224.0,193.2 L236.0,193.2 L248.0,193.2 L260.0,193.2 L272.0,193.2 L284.0,191.2 L296.0,191.2 L308.0,191.2 L320.0,185.2 L332.0,185.2 L344.0,179.1 L356.0,179.1 L368.0,179.1 L380.0,179.1 L392.0,179.1 L404.0,179.1 L416.0,179.1 L428.0,148.8 L440.0,148.8 L452.0,148.8 L464.0,148.8 L476.0,148.8 L488.0,140.7 L500.0,140.7 L512.0,138.7 L524.0,138.7 L536.0,138.7 L548.0,138.7 L560.0,138.7 L572.0,134.7 L584.0,126.6 L596.0,126.6 L608.0,122.6 L620.0,122.6 L632.0,122.6 L644.0,110.5 L656.0,110.5 L668.0,108.4 L680.0,108.4 L692.0,108.4 L704.0,108.4 L716.0,100.4 L728.0,100.4 L740.0,100.4 L752.0,100.4 L764.0,80.2" fill="none" stroke="#58a6ff" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
 <circle cx="56.0" cy="205.4" r="2.8" fill="#58a6ff" stroke="#0d1117" stroke-width="1.2"/>
 <circle cx="104.0" cy="203.3" r="2.8" fill="#58a6ff" stroke="#0d1117" stroke-width="1.2"/>
 <circle cx="152.0" cy="201.3" r="2.8" fill="#58a6ff" stroke="#0d1117" stroke-width="1.2"/>
@@ -75,8 +75,8 @@
 <circle cx="644.0" cy="110.5" r="2.8" fill="#58a6ff" stroke="#0d1117" stroke-width="1.2"/>
 <circle cx="668.0" cy="108.4" r="2.8" fill="#58a6ff" stroke="#0d1117" stroke-width="1.2"/>
 <circle cx="716.0" cy="100.4" r="2.8" fill="#58a6ff" stroke="#0d1117" stroke-width="1.2"/>
-<circle cx="764.0" cy="82.2" r="4.0" fill="#58a6ff" stroke="#0d1117" stroke-width="1.2"/>
-<text x="760.0" y="74.2" text-anchor="end" font-size="12" font-weight="700" fill="#58a6ff">95</text>
+<circle cx="764.0" cy="80.2" r="4.0" fill="#58a6ff" stroke="#0d1117" stroke-width="1.2"/>
+<text x="760.0" y="72.2" text-anchor="end" font-size="12" font-weight="700" fill="#58a6ff">96</text>
 <line x1="20" y1="304" x2="34" y2="304" stroke="#58a6ff" stroke-width="2.5"/>
 <text x="40" y="308" font-size="12" fill="#8b949e">Cumulative total (left axis)</text>
 <rect x="235" y="299" width="10" height="10" rx="2" fill="#3fb950"/>

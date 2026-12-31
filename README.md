@@ -4,7 +4,7 @@
 
 This is a list of IXPs that are members of the fancy "1 TeraBit Club". An IXP can only be a member of the "1 TeraBit Club" if a publicly available traffic graph shows a peak traffic of more than 1 Tbps!
 
-The "1 TeraBit Club" currently consists of 95 members.
+The "1 TeraBit Club" currently consists of 96 members.
 
 The selected members of the "1 TeraBit Club" are:
 
@@ -126,8 +126,8 @@ The selected members of the "1 TeraBit Club" are:
 | 2023 | 6 | 0 | +6 | 44 |
 | 2024 | 18 | 0 | +18 | 62 |
 | 2025 | 14 | -1 | +13 | 75 |
-| 2026 | 20 | 0 | +20 | 95 |
-| **Total** | **97** | **-2** | **+95** | **95** |
+| 2026 | 21 | 0 | +21 | 96 |
+| **Total** | **98** | **-2** | **+96** | **96** |
 
 <!-- GROWTH_TABLE_END -->
 
@@ -141,9 +141,9 @@ The selected members of the "1 TeraBit Club" are:
 | Asia | 23 | 7 |
 | North America | 19 | 2 |
 | South America | 8 | 2 |
-| Africa | 3 | 1 |
+| Africa | 4 | 2 |
 | Oceania | 2 | 0 |
-| **Total** | **95** | **20** |
+| **Total** | **96** | **21** |
 
 <!-- CONTINENT_TABLE_END -->
 
@@ -164,6 +164,7 @@ Organisations operating two or more 1 Terabit IXPs:
 | 7 | **EPIX (e-Południe)** | 2 | EPIX.Katowice, EPIX.Warsaw |
 | 7 | **INTERNET MULTIFEED (JPNAP)** | 2 | JPNAP Osaka, JPNAP Tokyo |
 | 7 | **JPIX** | 2 | JPIX Osaka, JPIX Tokyo |
+| 7 | **NAPAfrica (Teraco)** | 2 | NAPAfrica Cape Town, NAPAfrica Johannesburg |
 
 <!-- OPERATOR_TABLE_END -->
 
