@@ -32,6 +32,7 @@ The selected members of the "1 TeraBit Club" are:
 | [DETROITIX](https://www.detroitix.com/#stats) | United States | North America |
 | [dtel-ix](https://dtel-ix.net/en/ix/st) | Ukraine | Europe |
 | [EdgeIX Sydney](https://metrics.edgeix.net) | Australia | Oceania |
+| [EG-IX](https://eg-ix.com.eg/) | Egypt | Africa |
 | [EPIX.Katowice](https://www.epix.net.pl/narzedzia/statystyki-epix/) | Poland | Europe |
 | [EPIX.Warsaw](https://www.epix.net.pl/narzedzia/statystyki-epix/) | Poland | Europe |
 | [Equinix Chicago](https://ix.equinix.com/home/locations-and-traffic/) | United States | North America |
