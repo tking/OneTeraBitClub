@@ -48,6 +48,7 @@ The selected members of the "1 TeraBit Club" are:
 | [Equinix Washington DC](https://ix.equinix.com/home/locations-and-traffic/) | United States | North America |
 | [ERA-IX](https://www.era-ix.com/statistics) | Netherlands | Europe |
 | [Espanix](https://www.espanix.net/stats/) | Spain | Europe |
+| [Eurasia Peering IX](https://www.eurasiapeering.com/peering-traffic/) | Russia | Europe |
 | [FL-IX](https://www.communityix.org/fl-ix-networks-traffic/) | United States | North America |
 | [France-IX Paris](https://www.franceix.net/en/infrastructure/statistics/) | France | Europe |
 | [Frys-IX](https://ixpmanager.frys-ix.net/statistics/ixp) | Netherlands | Europe |
