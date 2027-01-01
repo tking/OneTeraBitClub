@@ -72,6 +72,7 @@ The selected members of the "1 TeraBit Club" are:
 | [JPNAP Osaka](https://www.jpnap.net/en/ix/traffic.html#jpnap-osaka-traffic) | Japan | Asia |
 | [JPNAP Tokyo](https://www.jpnap.net/en/ix/traffic.html#jpnap-tokyo-traffic) | Japan | Asia |
 | [KCIX](https://www.kcix.net/stats.php) | United States | North America |
+| [KINX](https://www.kinx.net/infrastructure/traffic/?lang=en) | South Korea | Asia |
 | [LINX LON1](https://portal.linx.net/services/lans-snmp/lon1) | United Kingdom | Europe |
 | [LINX LON2](https://portal.linx.net/services/lans-snmp/lon2) | United Kingdom | Europe |
 | [LINX Manchester](https://portal.linx.net/services/lans-snmp/man1) | United Kingdom | Europe |
