@@ -4,6 +4,14 @@
 
 This is a list of IXPs that are members of the fancy "1 TeraBit Club". An IXP can only be a member of the "1 TeraBit Club" if a publicly available traffic graph shows a peak traffic of more than 1 Tbps!
 
+How the peak is counted:
+
+- The graph itself has to show the peak. Just a number on a website is not enough.
+- Only Public Peering traffic counts. Other services, such as Point-to-Point or Cloud Exchange, have to be excluded.
+- Only one direction counts, either ingress or egress, not the sum of both.
+- Traffic should be measured with counters rather than sampled. Graphs usually show 3 or 5 minute averages.
+- If an operator runs several separate IXPs, each IXP has to qualify on its own with its own graph. The combined traffic of all of them is not sufficient.
+
 The "1 TeraBit Club" currently consists of 96 members.
 
 The selected members of the "1 TeraBit Club" are:
