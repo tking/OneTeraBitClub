@@ -58,6 +58,7 @@ The selected members of the "1 TeraBit Club" are:
 | [HKIX](https://www.hkix.net/hkix/stat/aggt/hkix-aggregate.html) | Hong Kong | Asia |
 | [IIX Jakarta](https://nms.iix.net.id/) | Indonesia | Asia |
 | [INEX](https://www.inex.ie/ixp/statistics/ixp) | Ireland | Europe |
+| [InterLAN-IX](https://ixpm.interlan.ro/statistics/ixp) | Romania | Europe |
 | [Internet Exchange Point of Nigeria (IXPN)](https://lg.ixp.net.ng/traffics/3612/AGGREGATE_TRAFFIC/) | Nigeria | Africa |
 | [IX-Denver](https://ix-denver.org/technical/traffic/) | United States | North America |
 | [IX.br Brasília](https://ix.br/trafego/agregado/df) | Brazil | South America |
